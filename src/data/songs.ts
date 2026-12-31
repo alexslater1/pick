@@ -1,3 +1,4 @@
+import { readEvery, type Row } from "../lib/export.ts";
 import type { NewSong } from "../lib/songForm.ts";
 import {
   isSameSong,
@@ -40,6 +41,28 @@ export async function loadLibrary(): Promise<Library> {
       .throwOnError(),
   ]);
   return { songs: songs.data, tunings: tunings.data };
+}
+
+/** Every song and tuning, with every field, as the text of a JSON file. */
+export async function exportLibrary(): Promise<string> {
+  // Songs first, so a tuning added meanwhile can't be missing from the file
+  const songs = await readTable("songs");
+  const tunings = await readTable("tunings");
+  const exportedAt = new Date().toISOString();
+  return JSON.stringify({ exportedAt, tunings, songs }, null, 2);
+}
+
+function readTable(table: "songs" | "tunings"): Promise<Row[]> {
+  return readEvery(async (id) => {
+    const { data } = await supabase
+      .from(table)
+      .select("*")
+      .gt("id", id)
+      .order("id")
+      .overrideTypes<Row[], { merge: false }>()
+      .throwOnError();
+    return data;
+  });
 }
 
 /** Saves a new song and gives its ID, or a message saying why it couldn't. */

@@ -73,6 +73,7 @@ describe("App", () => {
     "Edit Paper Boats",
     "Stage of Paper Boats",
     "Want to learn Paper Boats",
+    "Export all songs and tunings",
   ])("only offers %j to the owner", (control) => {
     expect(html(true)).toContain(control);
     expect(html(false)).not.toContain(control);

@@ -43,6 +43,10 @@ Once I'm logged in, each song in the list has a menu for its stage and a star fo
 
 **Edit**, beside them, opens the same form with everything filled in. Changing the title or artist looks for a new cover. **Delete song** is at the bottom, and asks first.
 
+## Keep a copy
+
+Once I'm logged in, **Export all songs and tunings**, below the list, downloads everything as one dated JSON file, whatever the list is showing. It's read fresh from the database, with every field. A song's `tuning_id` is the `id` of its tuning in the same file. If any of it can't be read, there's a message instead of a file with songs missing.
+
 ## Log in
 
 Anyone can look through the songs. Only I can log in, with the link in the top bar, and there's no way to sign up. Logging out only affects the device it's done on.

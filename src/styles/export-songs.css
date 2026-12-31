@@ -1,0 +1,29 @@
+.export-songs {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.export-songs button {
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.export-songs button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.export-songs p {
+  margin: 0;
+  padding: 10px 16px;
+  background: var(--wash);
+  border-radius: 8px;
+}

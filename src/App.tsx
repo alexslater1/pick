@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ExportSongs } from "./components/ExportSongs.tsx";
 import { LoadError } from "./components/LoadError.tsx";
 import { SaveProblem } from "./components/SaveProblem.tsx";
 import { TopBar } from "./components/TopBar.tsx";
@@ -107,6 +108,7 @@ export default function App() {
             onChange={owner ? changeSong : undefined}
           />
         )}
+        {library && owner && <ExportSongs />}
         {!library && !failed && <p className="lede">Loading songs…</p>}
       </>
     );
