@@ -30,9 +30,13 @@ Pasting a YouTube link into the form suggests them too. Titles vary a lot, so th
 
 When a title gives two names, the app asks [MusicBrainz](https://musicbrainz.org/), a public music catalogue, which one is the artist. The answer can take a few seconds, as it's often busy, but the song can be saved without waiting. **Swap title and artist** is for any that still come out the wrong way round.
 
+### Album covers
+
+Once a song with an artist is saved, the app asks MusicBrainz for the artist's earliest studio album with that song on it, and shows its cover when it's found. That can take a few seconds too, and not every song has one. If none turns up, or the app is closed first, **Find cover** on the song's edit page looks again. Only the cover's address is saved, so visitors never search MusicBrainz.
+
 ## Change a song
 
-**Edit**, beside each song, opens the same form with everything filled in. **Delete song** is at the bottom, and asks first.
+**Edit**, beside each song, opens the same form with everything filled in. Changing the title or artist looks for a new cover. **Delete song** is at the bottom, and asks first.
 
 ## Log in
 

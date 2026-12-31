@@ -1,4 +1,4 @@
-import type { Recording } from "../lib/songOrder.ts";
+import type { Recording } from "../lib/recording.ts";
 
 // MusicBrainz allows one request a second, and often refuses the first few
 // tries as too busy

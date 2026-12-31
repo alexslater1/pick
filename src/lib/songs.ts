@@ -42,6 +42,14 @@ function inTab(song: Song, tab: Tab): boolean {
   return song.stage === tab;
 }
 
+/** Whether two versions of a song have the same title and artist. */
+export function isSameSong(
+  a: Pick<Song, "title" | "artist">,
+  b: Pick<Song, "title" | "artist">,
+): boolean {
+  return a.title === b.title && a.artist === b.artist;
+}
+
 /** How to set up the guitar, such as "Standard, capo 2". */
 export function describeSetup(
   tuning: Tuning | undefined,

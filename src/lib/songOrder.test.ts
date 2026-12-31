@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { isSwapped, orderQuery, type Recording } from "./songOrder.ts";
+import type { Recording } from "./recording.ts";
+import { isSwapped, orderQuery } from "./songOrder.ts";
 
 function recording(title: string, ...artists: string[]): Recording {
   return {

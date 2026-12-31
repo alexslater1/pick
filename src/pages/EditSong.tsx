@@ -1,17 +1,22 @@
 import { useState } from "react";
+import { FindCover } from "../components/FindCover.tsx";
 import { SongForm } from "../components/SongForm.tsx";
 import { deleteSong, updateSong, type Library } from "../data/songs.ts";
 import { findByLink } from "../lib/link.ts";
 import type { NewSong } from "../lib/songForm.ts";
+import { isSameSong, type Song } from "../lib/songs.ts";
 
 interface EditSongProps extends Library {
   id: number;
   /** Called once the song has been saved or deleted. */
   onDone(): void;
+  /** Finds a cover, or returns a message saying why it couldn't. */
+  onFindCover(id: number, song: NewSong): Promise<string | null>;
 }
 
 /** The form for changing or deleting a song. */
-export function EditSong({ songs, tunings, id, onDone }: EditSongProps) {
+export function EditSong(props: EditSongProps) {
+  const { songs, tunings, id, onDone, onFindCover } = props;
   const [problem, setProblem] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
 
@@ -29,14 +34,16 @@ export function EditSong({ songs, tunings, id, onDone }: EditSongProps) {
   }
   const { title } = song;
 
-  async function save(changed: NewSong) {
+  async function save(song: Song, changed: NewSong) {
     const others = songs.filter((song) => song.id !== id);
     const existing = findByLink(others, changed.link ?? "");
     if (existing) return `“${existing.title}” already has this link.`;
 
-    const problem = await updateSong(id, changed);
-    if (!problem) onDone();
-    return problem;
+    const problem = await updateSong(song, changed);
+    if (problem) return problem;
+    onDone();
+    if (!isSameSong(song, changed)) onFindCover(id, changed);
+    return null;
   }
 
   async function confirmDelete() {
@@ -53,7 +60,12 @@ export function EditSong({ songs, tunings, id, onDone }: EditSongProps) {
     <>
       <h1>Edit song</h1>
       <p className="lede">{title}</p>
-      <SongForm song={song} tunings={tunings} onSave={save} />
+      <FindCover song={song} onFind={() => onFindCover(id, song)} />
+      <SongForm
+        song={song}
+        tunings={tunings}
+        onSave={(changed) => save(song, changed)}
+      />
       <div className="delete-song">
         {problem && <p role="alert">{problem}</p>}
         <button type="button" disabled={deleting} onClick={confirmDelete}>

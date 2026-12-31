@@ -11,7 +11,7 @@ interface AddSongProps extends Library {
   /** Empty unless the form was opened by sharing. */
   sharedLink: string;
   sharedTitle: string;
-  onSaved(song: NewSong): void;
+  onSaved(id: number, song: NewSong): void;
 }
 
 /** The form for a new song, or the song that already has its link. */
@@ -45,9 +45,10 @@ export function AddSong(props: AddSongProps) {
   }
 
   async function save(song: NewSong) {
-    const problem = await addSong(song);
-    if (!problem) onSaved(song);
-    return problem;
+    const saved = await addSong(song);
+    if ("problem" in saved) return saved.problem;
+    onSaved(saved.id, song);
+    return null;
   }
 
   return (

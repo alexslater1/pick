@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { LoadError } from "./components/LoadError.tsx";
 import { TopBar } from "./components/TopBar.tsx";
 import { useHash } from "./components/useHash.ts";
+import { findCover } from "./data/covers.ts";
 import { useLibrary } from "./data/useLibrary.ts";
 import { useOwner } from "./data/useOwner.ts";
 import { parseRoute } from "./lib/route.ts";
@@ -25,9 +26,16 @@ export default function App() {
     if (owner && route.screen === "login") window.location.replace("#");
   }, [owner, route.screen]);
 
-  function showSaved(song: NewSong) {
+  function showSaved(id: number, song: NewSong) {
     setTab(song.wantToLearn ? "want_to_learn" : song.stage);
     backToList();
+    addCover(id, song);
+  }
+
+  async function addCover(id: number, song: NewSong) {
+    const problem = await findCover(id, song);
+    if (!problem) load();
+    return problem;
   }
 
   function backToList() {
@@ -65,6 +73,7 @@ export default function App() {
             {...library}
             id={route.id}
             onDone={backToList}
+            onFindCover={addCover}
           />
         );
       }

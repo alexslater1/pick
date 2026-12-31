@@ -1,5 +1,5 @@
 import type { NewSong } from "../lib/songForm.ts";
-import type { Song, Tuning } from "../lib/songs.ts";
+import { isSameSong, type Song, type Tuning } from "../lib/songs.ts";
 import { supabase } from "./supabase.ts";
 
 const SAVE_FAILED =
@@ -32,23 +32,33 @@ export async function loadLibrary(): Promise<Library> {
   return { songs: songs.data, tunings: tunings.data };
 }
 
-/** Saves a new song, or returns a message saying why it couldn't. */
-export async function addSong(song: NewSong): Promise<string | null> {
-  const { error } = await supabase.from("songs").insert(toRow(song));
-  if (!error) return null;
-  console.error(error);
-  return SAVE_FAILED;
-}
-
-/** Saves changes to a song, or returns a message saying why it couldn't. */
-export async function updateSong(
-  id: number,
+/** Saves a new song and gives its ID, or a message saying why it couldn't. */
+export async function addSong(
   song: NewSong,
-): Promise<string | null> {
+): Promise<{ id: number } | { problem: string }> {
   const { data, error } = await supabase
     .from("songs")
-    .update(toRow(song))
-    .eq("id", id)
+    .insert(toRow(song))
+    .select("id")
+    .single<{ id: number }>();
+  if (!error) return data;
+  console.error(error);
+  return { problem: SAVE_FAILED };
+}
+
+/**
+ * Saves changes to a song, or returns a message saying why it couldn't. A new
+ * title or artist clears the cover, as it may be the wrong one.
+ */
+export async function updateSong(
+  song: Song,
+  changed: NewSong,
+): Promise<string | null> {
+  const row = toRow(changed);
+  const { data, error } = await supabase
+    .from("songs")
+    .update(isSameSong(song, changed) ? row : { ...row, cover_url: null })
+    .eq("id", song.id)
     .select("id");
   if (error) {
     console.error(error);

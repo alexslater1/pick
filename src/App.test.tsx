@@ -24,6 +24,12 @@ const LANTERNS: Song = {
   link: null,
   wantToLearn: false,
 };
+const GRAVEL: Song = {
+  ...LANTERNS,
+  id: 3,
+  title: "Gravel",
+  coverUrl: "https://coverartarchive.org/release-group/made-up/front-250",
+};
 
 // Making the real client needs an address and key
 vi.mock("./data/supabase.ts", () => ({ supabase: {} }));
@@ -31,7 +37,7 @@ vi.mock("./data/useOwner.ts", () => ({ useOwner: vi.fn() }));
 vi.mock("./components/useHash.ts", () => ({ useHash: vi.fn() }));
 vi.mock("./data/useLibrary.ts", () => ({
   useLibrary: () => ({
-    library: { songs: [PAPER_BOATS, LANTERNS], tunings: [] },
+    library: { songs: [PAPER_BOATS, LANTERNS, GRAVEL], tunings: [] },
     failed: false,
     load: vi.fn(),
   }),
@@ -92,6 +98,11 @@ describe("App", () => {
     expect(page).toMatch(/<option value="learning" selected/);
     expect(page).toMatch(/type="checkbox"[^>]* checked/);
     expect(page).toContain("Delete song");
+  });
+
+  it("offers to find a cover for a song without one", () => {
+    expect(html(true, editHash(1))).toContain("Find cover");
+    expect(html(true, editHash(3))).not.toContain("Find cover");
   });
 
   it("says when the song to edit isn't there", () => {
