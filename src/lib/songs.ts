@@ -1,3 +1,5 @@
+import { unaccented } from "./text.ts";
+
 export interface Tuning {
   id: number;
   name: string;
@@ -32,11 +34,12 @@ export interface Song {
 
 export type Tab = "want_to_learn" | Stage | "all";
 
-/** What the list is narrowed down to. Null means any. */
+/** What the list is narrowed down to. Null or an empty search means any. */
 export interface Filters {
   tab: Tab;
   tuningId: number | null;
   tag: Tag | null;
+  search: string;
 }
 
 /**
@@ -45,12 +48,13 @@ export interface Filters {
  */
 export function songsToShow(
   songs: Song[],
-  { tab, tuningId, tag }: Filters,
+  { tab, tuningId, tag, search }: Filters,
 ): Song[] {
   return songs
     .filter((song) => inTab(song, tab))
     .filter((song) => tuningId === null || song.tuningId === tuningId)
     .filter((song) => tag === null || song.tags.includes(tag))
+    .filter((song) => matches(song, search))
     .sort((a, b) => Number(b.wantToLearn) - Number(a.wantToLearn));
 }
 
@@ -58,6 +62,21 @@ function inTab(song: Song, tab: Tab): boolean {
   if (tab === "all") return true;
   if (tab === "want_to_learn") return song.wantToLearn;
   return song.stage === tab;
+}
+
+/**
+ * Whether every word searched for is somewhere in the title or artist, even
+ * inside another word. Capitals, accents and punctuation make no difference.
+ */
+function matches({ title, artist }: Song, search: string): boolean {
+  // Closed up rather than split, so "acdc" and "ac dc" both find "AC/DC"
+  const names = unaccented(`${title} ${artist ?? ""}`).replace(
+    /[^\p{L}\p{N}\s]/gu,
+    "",
+  );
+  return unaccented(search)
+    .split(/[^\p{L}\p{N}]+/u)
+    .every((word) => names.includes(word));
 }
 
 /** Whether two versions of a song have the same title and artist. */

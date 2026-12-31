@@ -43,7 +43,9 @@ function ids(
   tuningId: Filters["tuningId"] = null,
   tag: Filters["tag"] = null,
 ) {
-  return songsToShow(SONGS, { tab, tuningId, tag }).map((s) => s.id);
+  return songsToShow(SONGS, { tab, tuningId, tag, search: "" }).map(
+    (s) => s.id,
+  );
 }
 
 describe("songsToShow", () => {
@@ -77,6 +79,66 @@ describe("songsToShow", () => {
     expect(ids("can_play", null, "riffs")).toEqual([1]);
     expect(ids("all", DROP_D, "riffs")).toEqual([5]);
     expect(ids("can_play", DROP_D, "riffs")).toEqual([]);
+  });
+});
+
+describe("searching", () => {
+  const NAMED = [
+    song(5, { title: "Don't Wait Up", artist: "Björn Åkerby" }),
+    song(4, { title: "Half-Moon", artist: "Mara Quill", wantToLearn: true }),
+    song(3, { title: "Lanterns", artist: "B/SD", tuningId: DROP_D }),
+    song(2, { title: "Lantern Street", stage: "learning" }),
+    song(1, { title: "雨の歌" }),
+  ];
+
+  function found(search: string, filters: Partial<Filters> = {}) {
+    return songsToShow(NAMED, {
+      tab: "all",
+      tuningId: null,
+      tag: null,
+      search,
+      ...filters,
+    }).map((s) => s.id);
+  }
+
+  it("finds part of a word in the title or artist", () => {
+    expect(found("anter")).toEqual([3, 2]);
+    expect(found("quil")).toEqual([4]);
+    expect(found("歌")).toEqual([1]);
+    expect(found("gravel")).toEqual([]);
+  });
+
+  it("ignores capitals and accents, however they're typed", () => {
+    expect(found("BJORN akerby")).toEqual([5]);
+    expect(found("björn")).toEqual([5]);
+    expect(found("bjo\u0308rn")).toEqual([5]);
+  });
+
+  it("ignores punctuation on either side", () => {
+    for (const search of ["dont", "don't", "don’t"]) {
+      expect(found(search)).toEqual([5]);
+    }
+    for (const search of ["half moon", "half-moon", "halfmoon"]) {
+      expect(found(search)).toEqual([4]);
+    }
+    for (const search of ["b/sd", "bsd", "b sd"]) {
+      expect(found(search)).toEqual([3]);
+    }
+  });
+
+  it("needs every word, in any order", () => {
+    expect(found("quill half")).toEqual([4]);
+    expect(found("quill lanterns")).toEqual([]);
+  });
+
+  it("shows everything when there's nothing to search for", () => {
+    expect(found("")).toEqual([4, 5, 3, 2, 1]);
+    expect(found("  ")).toEqual([4, 5, 3, 2, 1]);
+  });
+
+  it("keeps to the tab and tuning", () => {
+    expect(found("lantern", { tab: "learning" })).toEqual([2]);
+    expect(found("lantern", { tuningId: DROP_D })).toEqual([3]);
   });
 });
 

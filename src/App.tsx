@@ -22,6 +22,7 @@ export default function App() {
     tab: "want_to_learn",
     tuningId: null,
     tag: null,
+    search: "",
   });
 
   useEffect(() => {

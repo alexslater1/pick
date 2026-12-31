@@ -23,19 +23,22 @@ interface SongListProps extends Library {
   onFilter(filters: Filters): void;
 }
 
-/** Every song, narrowed down by tab, tuning and style. */
+/** Every song, narrowed down by tab, tuning, style and search. */
 export function SongList(props: SongListProps) {
   const { songs, tunings, filters, editable, onFilter } = props;
   const shown = songsToShow(songs, filters);
   const tuning = tunings.find(({ id }) => id === filters.tuningId);
   const tag = TAGS.find(({ value }) => value === filters.tag);
 
+  const search = filters.search.trim();
+
   let empty = "No songs in this tab yet.";
   if (filters.tab === "all") empty = "There are no songs here yet.";
-  if (tuning || tag) {
+  if (tuning || tag || search) {
     const inTuning = tuning ? ` in ${tuning.name}` : "";
     const tagged = tag ? ` tagged ${tag.label.toLowerCase()}` : "";
-    empty = `No songs${inTuning}${tagged} in this tab.`;
+    const matching = search ? ` matching “${search}”` : "";
+    empty = `No songs${inTuning}${tagged}${matching} in this tab.`;
   }
 
   return (
@@ -53,6 +56,17 @@ export function SongList(props: SongListProps) {
         ))}
       </div>
       <div className="filters">
+        <label className={search ? "search chosen" : "search"}>
+          Search
+          <input
+            type="search"
+            value={filters.search}
+            onChange={(e) => onFilter({ ...filters, search: e.target.value })}
+            placeholder="Title or artist"
+            autoComplete="off"
+            spellCheck={false}
+          />
+        </label>
         <label className={tuning && "chosen"}>
           Tuning
           <select

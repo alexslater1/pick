@@ -23,7 +23,13 @@ function html(songs: Song[], filters: Partial<Filters> = {}) {
     <SongList
       songs={songs}
       tunings={TUNINGS}
-      filters={{ tab: "want_to_learn", tuningId: null, tag: null, ...filters }}
+      filters={{
+        tab: "want_to_learn",
+        tuningId: null,
+        tag: null,
+        search: "",
+        ...filters,
+      }}
       editable={false}
       onFilter={() => {}}
     />,
@@ -66,6 +72,9 @@ describe("SongList", () => {
     );
     expect(html([PAPER_BOATS], { tuningId: 1, tag: "riffs" })).toContain(
       "No songs in Standard tagged riffs in this tab.",
+    );
+    expect(html([PAPER_BOATS], { search: "gravel " })).toContain(
+      "No songs matching “gravel” in this tab.",
     );
   });
 });

@@ -1,3 +1,5 @@
+import { unaccented } from "./text.ts";
+
 /** The parts used of a recording in MusicBrainz. */
 export interface Recording {
   title: string;
@@ -57,10 +59,7 @@ export function phrase(name: string): string {
 
 /** A name without the details that video titles often leave out or change. */
 export function plain(name: string): string {
-  return name
-    .normalize("NFKD")
-    .replace(/\p{M}/gu, "") // accents
-    .toLowerCase()
+  return unaccented(name)
     .replace(/\([^()]*\)|\[[^[\]]*\]/g, " ")
     .replace(/['‘’]/g, "")
     .split(/[^\p{L}\p{N}]+/u)
