@@ -2,7 +2,16 @@
 
 The guitar songs I'm learning, sorted by tuning, so I can pick one to play with the guitar in hand and go straight to its tutorial.
 
-The site is at [alexslater1.github.io/pick](https://alexslater1.github.io/pick/). It's only the empty page so far.
+The site is at [alexslater1.github.io/pick](https://alexslater1.github.io/pick/). There are no songs in it so far.
+
+## Add a tutorial from YouTube
+
+On an Android phone, Pick can appear in YouTube's Share menu once it's installed:
+
+1. Open the site in Chrome, then choose **Add to Home screen** and **Install** from its menu.
+2. In YouTube, open a video, press **Share** and choose **Pick**. It may be behind **More**.
+
+For now Pick only shows the link and title it was sent. It can't save them yet.
 
 ## Run it yourself
 
