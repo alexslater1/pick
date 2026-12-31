@@ -14,6 +14,10 @@ const FILLER_WORDS = new Set(
     " ",
   ),
 );
+// Only removed in brackets, as they can end a name, such as Roxy Music
+const VIDEO_WORDS = new Set(
+  "official music lyric lyrics video audio hd hq 4k".split(" "),
+);
 
 const EMOJI = /\p{Extended_Pictographic}|\p{Emoji_Modifier}|\u200D|\uFE0F/gu;
 const HASHTAG = /#\p{L}[\p{L}\p{N}_]*/gu;
@@ -39,7 +43,7 @@ export function suggestSong(videoTitle: string): Suggestion {
     .replace(EMOJI, " ")
     .replace(HASHTAG, " ")
     .replace(BRACKETS, (all, round, square) =>
-      isAboutLesson(round ?? square) ? " " : all,
+      isAboutVideo(round ?? square) ? " " : all,
     )
     .split(/\s*(?:\||•|\/\/)\s*/)
     .map((section) => section.split(DASH).map(withoutLesson).filter(Boolean))
@@ -56,6 +60,11 @@ export function suggestSong(videoTitle: string): Suggestion {
     title: (title.match(QUOTED)?.[1] ?? title).trim(),
     artist: by ? by[2] : (second ?? ""),
   };
+}
+
+function isAboutVideo(text: string): boolean {
+  const words = text.toLowerCase().split(/\s+/).filter(Boolean);
+  return isAboutLesson(text) || words.every((word) => VIDEO_WORDS.has(word));
 }
 
 function isAboutLesson(text: string): boolean {

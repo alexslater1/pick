@@ -9,6 +9,7 @@ describe("suggestSong", () => {
     "Paper Boats - The Tin Harbour - Fingerstyle Guitar Tutorial + TAB",
     "Paper Boats fingerstyle guitar tutorial with full on-screen Tab - The Tin Harbour",
     "Paper Boats - The Tin Harbour | Easy Guitar Lesson | Six String Shed",
+    "Paper Boats - The Tin Harbour (Official Music Video) [HD]",
     "Guitar Lesson | Paper Boats - The Tin Harbour",
     "Easy Guitar Tutorial: Paper Boats - The Tin Harbour",
     "How to play Paper Boats by The Tin Harbour on acoustic guitar",
@@ -43,6 +44,7 @@ describe("suggestSong", () => {
     ["Down by the Weir - Mara Quill", "Down by the Weir", "Mara Quill"],
     ["(Half) The Moon - Mara Quill", "(Half) The Moon", "Mara Quill"],
     ["My Guitar Sleeps - Mara Quill", "My Guitar Sleeps", "Mara Quill"],
+    ["Video (Reprise) - Mara Quill", "Video (Reprise)", "Mara Quill"],
   ])("keeps the whole name in %j", (videoTitle, title, artist) => {
     expect(suggestSong(videoTitle)).toEqual({ title, artist });
   });
