@@ -23,6 +23,7 @@ function html(songs: Song[]) {
       tunings={TUNINGS}
       tab="want_to_learn"
       tuningId={null}
+      editable={false}
       onTabChange={() => {}}
       onTuningChange={() => {}}
     />,

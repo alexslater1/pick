@@ -14,7 +14,7 @@ The site is at [alexslater1.github.io/pick](https://alexslater1.github.io/pick/)
 
 ## Add a song
 
-Once I'm logged in, **Add song** opens a form. Only the title is needed. If a song already has the link, the app shows that song instead, and different links to the same YouTube video count as one.
+Once I'm logged in, **Add song** opens a form. Only the title is needed. If a song already has the link, the app shows that song instead, ready to edit, and different links to the same YouTube video count as one.
 
 ### From YouTube
 
@@ -24,6 +24,10 @@ On an Android phone, Pick can appear in YouTube's Share menu once it's installed
 2. In YouTube, open a video, press **Share** and choose **Pick**. It may be behind **More**.
 
 The form opens with the link filled in and the video's title above the empty boxes. If I'm logged out, it asks me to log in first and keeps the link.
+
+## Change a song
+
+**Edit**, beside each song, opens the same form with everything filled in. **Delete song** is at the bottom, and asks first.
 
 ## Log in
 

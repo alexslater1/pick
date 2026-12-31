@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import App from "./App.tsx";
 import { useHash } from "./components/useHash.ts";
 import { useOwner } from "./data/useOwner.ts";
-import { addHash } from "./lib/route.ts";
+import { addHash, editHash } from "./lib/route.ts";
 import type { Song } from "./lib/songs.ts";
 
 const PAPER_BOATS: Song = {
@@ -55,11 +55,14 @@ describe("App", () => {
     expect(page).not.toContain("Lanterns");
   });
 
-  it("only offers to add songs to the owner", () => {
-    expect(html(true)).toContain("Add song");
-    expect(html(false)).not.toContain("Add song");
-    expect(html(null)).not.toContain("Add song");
-  });
+  it.each(["Add song", "Edit Paper Boats"])(
+    "only offers %j to the owner",
+    (control) => {
+      expect(html(true)).toContain(control);
+      expect(html(false)).not.toContain(control);
+      expect(html(null)).not.toContain(control);
+    },
+  );
 
   it("fills in a shared link and shows its title", () => {
     const page = html(true, shared(NEW_LINK));
@@ -72,6 +75,25 @@ describe("App", () => {
     expect(page).toContain("Already saved");
     expect(page).toContain("Paper Boats");
     expect(page).not.toContain("<form");
+  });
+
+  it("fills in the song being edited", () => {
+    const page = html(true, editHash(1));
+    expect(page).toContain('value="Paper Boats"');
+    expect(page).toContain('value="The Tin Harbour"');
+    expect(page).toMatch(/<option value="learning" selected/);
+    expect(page).toMatch(/type="checkbox"[^>]* checked/);
+    expect(page).toContain("Delete song");
+  });
+
+  it("says when the song to edit isn't there", () => {
+    expect(html(true, editHash(99))).toContain("Song not found");
+  });
+
+  it("asks anyone else to log in before editing", () => {
+    const page = html(false, editHash(1));
+    expect(page).toContain('type="password"');
+    expect(page).not.toContain("Paper Boats");
   });
 
   it("asks anyone else to log in first", () => {

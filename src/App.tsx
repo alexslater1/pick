@@ -8,6 +8,7 @@ import { parseRoute } from "./lib/route.ts";
 import type { NewSong } from "./lib/songForm.ts";
 import type { Tab } from "./lib/songs.ts";
 import { AddSong } from "./pages/AddSong.tsx";
+import { EditSong } from "./pages/EditSong.tsx";
 import { Login } from "./pages/Login.tsx";
 import { SongList } from "./pages/SongList.tsx";
 
@@ -26,7 +27,11 @@ export default function App() {
 
   function showSaved(song: NewSong) {
     setTab(song.wantToLearn ? "want_to_learn" : song.stage);
-    // Before loading, or the form would find its own link already saved
+    backToList();
+  }
+
+  function backToList() {
+    // Before loading, or a new song's form would find its own link saved
     window.location.replace("#");
     load();
   }
@@ -50,6 +55,20 @@ export default function App() {
         );
       }
     }
+    if (route.screen === "edit") {
+      if (owner === null) return <p className="lede">Loading…</p>;
+      if (!owner) return <Login reason="Then you can change the song." />;
+      if (library) {
+        return (
+          <EditSong
+            key={route.id}
+            {...library}
+            id={route.id}
+            onDone={backToList}
+          />
+        );
+      }
+    }
     return (
       <>
         <div className="page-head">
@@ -66,6 +85,7 @@ export default function App() {
             {...library}
             tab={tab}
             tuningId={tuningId}
+            editable={owner === true}
             onTabChange={setTab}
             onTuningChange={setTuningId}
           />

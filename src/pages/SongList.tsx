@@ -14,13 +14,15 @@ const TABS: { value: Tab; label: string }[] = [
 interface SongListProps extends Library {
   tab: Tab;
   tuningId: number | null;
+  editable: boolean;
   onTabChange(tab: Tab): void;
   onTuningChange(tuningId: number | null): void;
 }
 
 /** Every song, narrowed down by tab and tuning. */
 export function SongList(props: SongListProps) {
-  const { songs, tunings, tab, tuningId, onTabChange, onTuningChange } = props;
+  const { songs, tunings, tab, tuningId, editable } = props;
+  const { onTabChange, onTuningChange } = props;
   const shown = songsToShow(songs, tab, tuningId);
   const chosen = tunings.find((tuning) => tuning.id === tuningId);
 
@@ -63,6 +65,7 @@ export function SongList(props: SongListProps) {
               key={song.id}
               song={song}
               tuning={tunings.find((tuning) => tuning.id === song.tuningId)}
+              editable={editable}
             />
           ))}
         </ul>

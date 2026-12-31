@@ -1,8 +1,15 @@
+import { editHash } from "../lib/route.ts";
 import { describeSetup, type Song, type Tuning } from "../lib/songs.ts";
 import "../styles/song-row.css";
 
+interface SongRowProps {
+  song: Song;
+  tuning?: Tuning;
+  editable: boolean;
+}
+
 /** A song in the list. Choosing it opens its tutorial, if it has a link. */
-export function SongRow({ song, tuning }: { song: Song; tuning?: Tuning }) {
+export function SongRow({ song, tuning, editable }: SongRowProps) {
   return (
     <li className="song-row">
       <div className="song-name">
@@ -23,6 +30,15 @@ export function SongRow({ song, tuning }: { song: Song; tuning?: Tuning }) {
         <p>{describeSetup(tuning, song.capo)}</p>
         {!song.link && <p>No link</p>}
       </div>
+      {editable && (
+        <a
+          className="edit-song"
+          href={editHash(song.id)}
+          aria-label={`Edit ${song.title}`}
+        >
+          Edit
+        </a>
+      )}
     </li>
   );
 }

@@ -2,6 +2,9 @@ import type { NewSong } from "../lib/songForm.ts";
 import type { Song, Tuning } from "../lib/songs.ts";
 import { supabase } from "./supabase.ts";
 
+const SAVE_FAILED =
+  "Couldn't save the song. Check your connection and try again.";
+
 export interface Library {
   /** Newest first. */
   songs: Song[];
@@ -31,7 +34,41 @@ export async function loadLibrary(): Promise<Library> {
 
 /** Saves a new song, or returns a message saying why it couldn't. */
 export async function addSong(song: NewSong): Promise<string | null> {
-  const { error } = await supabase.from("songs").insert({
+  const { error } = await supabase.from("songs").insert(toRow(song));
+  if (!error) return null;
+  console.error(error);
+  return SAVE_FAILED;
+}
+
+/** Saves changes to a song, or returns a message saying why it couldn't. */
+export async function updateSong(
+  id: number,
+  song: NewSong,
+): Promise<string | null> {
+  const { data, error } = await supabase
+    .from("songs")
+    .update(toRow(song))
+    .eq("id", id)
+    .select("id");
+  if (error) {
+    console.error(error);
+    return SAVE_FAILED;
+  }
+  // Changing a song that isn't there doesn't count as an error
+  if (data.length === 0) return "This song has been deleted.";
+  return null;
+}
+
+/** Deletes a song, or returns a message saying why it couldn't. */
+export async function deleteSong(id: number): Promise<string | null> {
+  const { error } = await supabase.from("songs").delete().eq("id", id);
+  if (!error) return null;
+  console.error(error);
+  return "Couldn't delete the song. Check your connection and try again.";
+}
+
+function toRow(song: NewSong) {
+  return {
     title: song.title,
     artist: song.artist,
     tuning_id: song.tuningId,
@@ -39,8 +76,5 @@ export async function addSong(song: NewSong): Promise<string | null> {
     link: song.link,
     stage: song.stage,
     want_to_learn: song.wantToLearn,
-  });
-  if (!error) return null;
-  console.error(error);
-  return "Couldn't save the song. Check your connection and try again.";
+  };
 }

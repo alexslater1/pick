@@ -24,14 +24,16 @@
   font-size: 16px;
 }
 
-.form [role="alert"] {
+.form [role="alert"],
+.delete-song [role="alert"] {
   margin: 0;
   padding: 10px 16px;
   background: var(--wash);
   border-radius: 8px;
 }
 
-.form button {
+.form button,
+.delete-song button {
   height: 44px;
   border: 1px solid var(--accent-text);
   border-radius: 8px;
@@ -42,7 +44,8 @@
   cursor: pointer;
 }
 
-.form button:disabled {
+.form button:disabled,
+.delete-song button:disabled {
   opacity: 0.6;
   cursor: default;
 }
@@ -60,6 +63,21 @@
   height: 20px;
   margin: 0;
   accent-color: var(--accent-text);
+}
+
+.delete-song {
+  display: grid;
+  gap: 16px;
+  max-width: 360px;
+  margin-top: 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+/* Quieter than Save */
+.delete-song button {
+  border-color: var(--border);
+  color: var(--ink);
 }
 
 .shared-title {

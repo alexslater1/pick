@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addHash, parseRoute } from "./route.ts";
+import { addHash, editHash, parseRoute } from "./route.ts";
 
 describe("parseRoute", () => {
   it("reads the login screen", () => {
@@ -25,7 +25,11 @@ describe("parseRoute", () => {
     });
   });
 
-  it.each(["", "#", "#/", "#/other", "#login"])(
+  it("reads which song to edit", () => {
+    expect(parseRoute(editHash(12))).toEqual({ screen: "edit", id: 12 });
+  });
+
+  it.each(["", "#", "#/", "#/other", "#login", "#/edit", "#/edit/x"])(
     "reads %j as the list",
     (hash) => {
       expect(parseRoute(hash)).toEqual({ screen: "list" });
