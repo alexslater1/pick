@@ -1,6 +1,7 @@
 import type { Song, Stage } from "./songs.ts";
 
-export type NewSong = Omit<Song, "id">;
+/** What the form can set. The cover is found separately. */
+export type NewSong = Omit<Song, "id" | "coverUrl">;
 
 /** Reads the song form. Anything left empty is null. */
 export function readSongForm(form: FormData): NewSong {

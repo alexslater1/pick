@@ -34,7 +34,8 @@ beforeAll(async () => {
     create table pick.schema_migrations (version varchar primary key);
   `);
   for (const file of readdirSync(MIGRATIONS).sort()) {
-    await db.exec(readFileSync(new URL(file, MIGRATIONS), "utf8"));
+    const migration = readFileSync(new URL(file, MIGRATIONS), "utf8");
+    await db.exec(migration.split("-- migrate:down")[0]);
   }
   await db.exec(`
     insert into pick.songs (title, tuning_id)
@@ -129,6 +130,8 @@ describe("the owner", () => {
     ["capo", "13"],
     ["link", "'javascript:alert(1)'"],
     ["stage", "'finished'"],
+    ["cover_url", "'https://example.com/cover.jpg'"],
+    ["cover_url", "'https://coverartarchive.org.example.com/cover.jpg'"],
   ])("can't set a song's %s to %s", async (column, value) => {
     await expect(
       runAs(owner, `update pick.songs set ${column} = ${value}`),

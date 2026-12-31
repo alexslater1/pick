@@ -16,6 +16,7 @@ export interface Song {
   link: string | null;
   stage: Stage;
   wantToLearn: boolean;
+  coverUrl: string | null;
 }
 
 export type Tab = "want_to_learn" | Stage | "all";

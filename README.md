@@ -4,13 +4,14 @@ The guitar songs I'm learning, sorted by tuning, so I can pick one to play with 
 
 The site is at [alexslater1.github.io/pick](https://alexslater1.github.io/pick/). There are no songs in it so far, so this shows made-up ones:
 
-![A list of songs marked want to learn, each with its artist, tuning and capo](docs/song-list.png)
+![A list of songs marked want to learn, each with a blank square for its cover, its artist, tuning and capo](docs/song-list.png)
 
 ## Pick a song
 
 - The tabs show the songs I want to learn, the ones at each stage, or all of them. Starred songs are the ones I want to learn, and come first in every tab.
 - Choosing a tuning hides everything else, in every tab, until it's set back to **Any** or the app is closed.
 - Choosing a song opens its tutorial.
+- Album covers come from the [Cover Art Archive](https://coverartarchive.org/). A song without one, like these made-up ones, has a blank square.
 
 ## Add a song
 

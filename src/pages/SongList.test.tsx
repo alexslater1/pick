@@ -14,6 +14,7 @@ const PAPER_BOATS: Song = {
   link: "https://youtu.be/abc123DEF45",
   stage: "learning",
   wantToLearn: true,
+  coverUrl: null,
 };
 
 function html(songs: Song[]) {
@@ -35,6 +36,13 @@ describe("SongList", () => {
     const page = html([PAPER_BOATS]);
     expect(page).toContain('href="https://youtu.be/abc123DEF45"');
     expect(page).toContain("Standard, capo 2");
+  });
+
+  it("shows a song's cover only when it has one", () => {
+    const coverUrl =
+      "https://coverartarchive.org/release-group/made-up-album/front-250";
+    expect(html([{ ...PAPER_BOATS, coverUrl }])).toContain(`src="${coverUrl}"`);
+    expect(html([PAPER_BOATS])).not.toContain("<img");
   });
 
   it("shows a song that only has a title", () => {

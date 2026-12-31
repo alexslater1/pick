@@ -1,5 +1,6 @@
 import { editHash } from "../lib/route.ts";
 import { describeSetup, type Song, type Tuning } from "../lib/songs.ts";
+import { Cover } from "./Cover.tsx";
 import "../styles/song-row.css";
 
 interface SongRowProps {
@@ -12,6 +13,7 @@ interface SongRowProps {
 export function SongRow({ song, tuning, editable }: SongRowProps) {
   return (
     <li className="song-row">
+      <Cover url={song.coverUrl} />
       <div className="song-name">
         <h2>
           {song.link ? (

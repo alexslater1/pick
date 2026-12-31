@@ -15,6 +15,7 @@ const PAPER_BOATS: Song = {
   link: "https://www.youtube.com/watch?v=abc123DEF45",
   stage: "learning",
   wantToLearn: true,
+  coverUrl: null,
 };
 const LANTERNS: Song = {
   ...PAPER_BOATS,

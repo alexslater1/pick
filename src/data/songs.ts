@@ -16,7 +16,7 @@ export async function loadLibrary(): Promise<Library> {
     supabase
       .from("songs")
       .select(
-        "id, title, artist, tuningId:tuning_id, capo, link, stage, wantToLearn:want_to_learn",
+        "id, title, artist, tuningId:tuning_id, capo, link, stage, wantToLearn:want_to_learn, coverUrl:cover_url",
       )
       .order("created_at", { ascending: false })
       .order("id", { ascending: false })

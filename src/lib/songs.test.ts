@@ -14,6 +14,7 @@ function song(id: number, fields: Partial<Song> = {}): Song {
     link: null,
     stage: "not_started",
     wantToLearn: false,
+    coverUrl: null,
     ...fields,
   };
 }
