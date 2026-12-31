@@ -30,4 +30,19 @@ npm run dev    # then open http://localhost:5173
 | `npm run typecheck` | Checks the TypeScript types |
 | `npm run build` | Checks types and builds the site into `dist/` |
 
+### Local database
+
+Songs and tunings will be kept in a Postgres database on [Supabase](https://supabase.com/). The site doesn't read them yet, but you can run a copy with made-up songs. It needs [Docker](https://docs.docker.com/get-started/get-docker/).
+
+```
+npx supabase start    # the first time downloads a few images
+npm run db:migrate    # makes the tables and adds the tunings
+npm run db:seed       # adds the made-up songs
+npx supabase stop     # when you're done
+```
+
+The tables are in `db/migrations/`. Anyone can read them, but only an account marked as the owner can change them. `db/access.test.ts` checks that with `npm test`, which doesn't need Docker.
+
+## Publishing
+
 Every push to `main` that passes the checks is published to GitHub Pages by `.github/workflows/ci.yml`.
