@@ -19,7 +19,11 @@ On an Android phone, Pick can appear in YouTube's Share menu once it's installed
 1. Open the site in Chrome, then choose **Add to Home screen** and **Install** from its menu.
 2. In YouTube, open a video, press **Share** and choose **Pick**. It may be behind **More**.
 
-For now Pick only shows the link and title it was sent. It can't save them yet.
+If I'm logged out, it asks me to log in first and keeps the link. For now Pick only shows the link and title it was sent. It can't save them yet.
+
+## Log in
+
+Anyone can look through the songs. Only I can log in, with the link in the top bar, and there's no way to sign up. Logging out only affects the device it's done on.
 
 ## Run it yourself
 
@@ -47,9 +51,11 @@ Songs and tunings are kept in a Postgres database on [Supabase](https://supabase
 ```
 npx supabase start    # the first time downloads a few images
 npm run db:migrate    # makes the tables and adds the tunings
-npm run db:seed       # adds the made-up songs
+npm run db:seed       # adds the made-up songs and an account
 npx supabase stop     # when you're done
 ```
+
+The made-up account is `owner@example.com`, with the password `password`. It only exists in the local database.
 
 The tables are in `db/migrations/`. Anyone can read them, but only an account marked as the owner can change them. `db/access.test.ts` checks that with `npm test`, which doesn't need Docker.
 
