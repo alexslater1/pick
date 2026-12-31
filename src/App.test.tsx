@@ -4,7 +4,7 @@ import App from "./App.tsx";
 import { useHash } from "./components/useHash.ts";
 import { useOwner } from "./data/useOwner.ts";
 import { addHash, editHash } from "./lib/route.ts";
-import type { Song } from "./lib/songs.ts";
+import type { Song, Tuning } from "./lib/songs.ts";
 
 const PAPER_BOATS: Song = {
   id: 1,
@@ -18,9 +18,11 @@ const PAPER_BOATS: Song = {
   tags: ["riffs"],
   coverUrl: null,
 };
+const OPEN_A: Tuning = { id: 5, name: "Open A", notes: "E A E A C# E" };
 const LANTERNS: Song = {
   ...PAPER_BOATS,
   id: 2,
+  tuningId: 5,
   title: "Lanterns",
   link: null,
   wantToLearn: false,
@@ -38,7 +40,7 @@ vi.mock("./data/useOwner.ts", () => ({ useOwner: vi.fn() }));
 vi.mock("./components/useHash.ts", () => ({ useHash: vi.fn() }));
 vi.mock("./data/useLibrary.ts", () => ({
   useLibrary: () => ({
-    library: { songs: [PAPER_BOATS, LANTERNS, GRAVEL], tunings: [] },
+    library: { songs: [PAPER_BOATS, LANTERNS, GRAVEL], tunings: [OPEN_A] },
     failed: false,
     load: vi.fn(),
     changeSong: vi.fn(),
@@ -106,6 +108,12 @@ describe("App", () => {
     expect(page).toMatch(/<input[^>]* name="tags" checked="" value="riffs"/);
     expect(page.match(/name="tags" checked/g)).toHaveLength(1);
     expect(page).toContain("Delete song");
+  });
+
+  it("chooses the tuning of the song being edited", () => {
+    expect(html(true, editHash(2))).toMatch(
+      /<option value="5" selected="">Open A/,
+    );
   });
 
   it("offers to find a cover for a song without one", () => {

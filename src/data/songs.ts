@@ -12,6 +12,9 @@ const SAVE_FAILED =
 
 const LONGEST_QUICK_SAVE_MS = 15_000;
 
+// Postgres's code for a value that has to be unique but isn't
+const ALREADY_EXISTS = "23505";
+
 export interface Library {
   /** Newest first. */
   songs: Song[];
@@ -105,6 +108,26 @@ export async function deleteSong(id: number): Promise<string | null> {
   if (!error) return null;
   console.error(error);
   return "Couldn't delete the song. Check your connection and try again.";
+}
+
+/** Saves a new tuning and gives it back, or a message saying why it couldn't. */
+export async function addTuning(
+  name: string,
+  notes: string,
+): Promise<Tuning | { problem: string }> {
+  const { data, error } = await supabase
+    .from("tunings")
+    .insert({ name, notes })
+    .select("id, name, notes")
+    .single<Tuning>();
+  if (!error) return data;
+  if (error.code === ALREADY_EXISTS) {
+    return { problem: `There's already a tuning called “${name}”.` };
+  }
+  console.error(error);
+  return {
+    problem: "Couldn't add the tuning. Check your connection and try again.",
+  };
 }
 
 function toRow(song: NewSong) {

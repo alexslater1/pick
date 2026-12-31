@@ -66,6 +66,7 @@ export default function App() {
             sharedLink={route.link}
             sharedTitle={route.title}
             onSaved={showSaved}
+            onTuningAdded={load}
             onChange={changeSong}
           />
         );
@@ -81,6 +82,7 @@ export default function App() {
             {...library}
             id={route.id}
             onDone={backToList}
+            onTuningAdded={load}
             onFindCover={addCover}
           />
         );

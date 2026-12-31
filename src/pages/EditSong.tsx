@@ -10,13 +10,14 @@ interface EditSongProps extends Library {
   id: number;
   /** Called once the song has been saved or deleted. */
   onDone(): void;
+  onTuningAdded(): void;
   /** Finds a cover, or returns a message saying why it couldn't. */
   onFindCover(id: number, song: NewSong): Promise<string | null>;
 }
 
 /** The form for changing or deleting a song. */
 export function EditSong(props: EditSongProps) {
-  const { songs, tunings, id, onDone, onFindCover } = props;
+  const { songs, tunings, id, onDone, onTuningAdded, onFindCover } = props;
   const [problem, setProblem] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
 
@@ -64,6 +65,7 @@ export function EditSong(props: EditSongProps) {
       <SongForm
         song={song}
         tunings={tunings}
+        onTuningAdded={onTuningAdded}
         onSave={(changed) => save(song, changed)}
       />
       <div className="delete-song">

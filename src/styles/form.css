@@ -88,16 +88,38 @@
   border-top: 1px solid var(--border);
 }
 
+.form .add-tuning {
+  grid-template-columns: 1fr;
+  gap: 16px;
+  padding: 12px 16px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.form .add-tuning legend {
+  padding: 0 4px;
+  margin-left: -4px;
+}
+
+.add-tuning-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
 /* Quieter than Save */
-.form .swap,
+.form .quiet,
 .delete-song button {
   border-color: var(--border);
   color: var(--ink);
 }
 
-.form .swap {
+.form > .quiet {
   justify-self: start;
   padding: 0 14px;
+}
+
+.form .quiet {
   font-weight: 400;
 }
 

@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useSongOrder } from "../data/useSongOrder.ts";
 import { readSongForm, type NewSong } from "../lib/songForm.ts";
 import { STAGES, TAGS, type Tuning } from "../lib/songs.ts";
 import type { Suggestion } from "../lib/suggest.ts";
+import { AddTuning } from "./AddTuning.tsx";
 import "../styles/form.css";
 
 const CAPO_FRETS = Array.from({ length: 12 }, (_, i) => i + 1);
@@ -15,13 +16,15 @@ interface SongFormProps {
   /** Fills the title and artist until something is typed in them. */
   suggestion?: Suggestion;
   onLinkChange?(link: string): void;
+  onTuningAdded(): void;
   /** Saves the song, or returns a message saying why it couldn't. */
   onSave(song: NewSong): Promise<string | null>;
 }
 
 /** The fields of a song, whether it's new or being changed. */
 export function SongForm(props: SongFormProps) {
-  const { song, tunings, videoTitle, suggestion, onLinkChange, onSave } = props;
+  const { song, videoTitle, suggestion } = props;
+  const { onLinkChange, onTuningAdded, onSave } = props;
   // Null until typed in or swapped, so a suggestion never replaces a change
   const [changedTitle, setTitle] = useState<string | null>(null);
   const [changedArtist, setArtist] = useState<string | null>(null);
@@ -31,6 +34,15 @@ export function SongForm(props: SongFormProps) {
   );
   const title = changedTitle ?? (song.title || suggested.title);
   const artist = changedArtist ?? (song.artist || suggested.artist);
+  const [tuningId, setTuningId] = useState(song.tuningId);
+  const [addingTuning, setAddingTuning] = useState(false);
+  // Kept here too, so the chosen one is there before the songs load again
+  const [added, setAdded] = useState<Tuning[]>([]);
+  const tunings = [
+    ...props.tunings,
+    ...added.filter(({ id }) => !props.tunings.some((t) => t.id === id)),
+  ];
+  const tuningMenu = useRef<HTMLSelectElement>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -39,7 +51,24 @@ export function SongForm(props: SongFormProps) {
     setArtist(title);
   }
 
+  function chooseAdded(tuning: Tuning) {
+    setAdded((added) => [...added, tuning]);
+    setTuningId(tuning.id);
+    closeAddTuning();
+    onTuningAdded();
+  }
+
+  function closeAddTuning() {
+    setAddingTuning(false);
+    setProblem(null);
+    tuningMenu.current?.focus();
+  }
+
   async function submit(form: FormData) {
+    if (addingTuning) {
+      setProblem("Add the new tuning or cancel it, then save the song.");
+      return;
+    }
     setBusy(true);
     setProblem(null);
     setProblem(await onSave(readSongForm(form)));
@@ -86,7 +115,7 @@ export function SongForm(props: SongFormProps) {
       </label>
       <button
         type="button"
-        className="swap"
+        className="quiet"
         disabled={!title && !artist}
         onClick={swap}
       >
@@ -103,7 +132,12 @@ export function SongForm(props: SongFormProps) {
       </label>
       <label>
         Tuning
-        <select name="tuning" defaultValue={song.tuningId ?? ""}>
+        <select
+          ref={tuningMenu}
+          name="tuning"
+          value={tuningId ?? ""}
+          onChange={(e) => setTuningId(Number(e.target.value) || null)}
+        >
           <option value="">Not set</option>
           {tunings.map(({ id, name, notes }) => (
             <option key={id} value={id}>
@@ -112,6 +146,17 @@ export function SongForm(props: SongFormProps) {
           ))}
         </select>
       </label>
+      {addingTuning ? (
+        <AddTuning onAdded={chooseAdded} onCancel={closeAddTuning} />
+      ) : (
+        <button
+          type="button"
+          className="quiet"
+          onClick={() => setAddingTuning(true)}
+        >
+          Add a tuning
+        </button>
+      )}
       <label>
         Capo
         <select name="capo" defaultValue={song.capo ?? ""}>

@@ -13,13 +13,15 @@ interface AddSongProps extends Library {
   sharedLink: string;
   sharedTitle: string;
   onSaved(id: number, song: NewSong): void;
+  onTuningAdded(): void;
   /** Changes the song that already has the link. */
   onChange(song: Song, change: QuickChange): void;
 }
 
 /** The form for a new song, or the song that already has its link. */
 export function AddSong(props: AddSongProps) {
-  const { songs, tunings, sharedLink, sharedTitle, onSaved, onChange } = props;
+  const { songs, tunings, sharedLink, sharedTitle } = props;
+  const { onSaved, onTuningAdded, onChange } = props;
   const [link, setLink] = useState(sharedLink);
   const givenTitle = link === sharedLink ? sharedTitle : "";
   const loadedTitle = useVideoTitle(link, givenTitle !== "");
@@ -73,6 +75,7 @@ export function AddSong(props: AddSongProps) {
         videoTitle={videoTitle}
         suggestion={youtubeId(link) ? suggestSong(videoTitle) : undefined}
         onLinkChange={setLink}
+        onTuningAdded={onTuningAdded}
         onSave={save}
       />
     </>

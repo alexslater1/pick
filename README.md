@@ -18,6 +18,8 @@ The site is at [alexslater1.github.io/pick](https://alexslater1.github.io/pick/)
 
 Once I'm logged in, **Add song** opens a form. Only the title is needed. A song can have any of four style tags: strumming, barre chords, fingerpicking and riffs. If a song already has the link, the app shows that song instead, ready to edit, and different links to the same YouTube video count as one.
 
+If a tuning isn't in the menu, **Add a tuning** asks for its name and its six notes, low to high. It's then chosen for the song, and is there to pick from everywhere else.
+
 ### From YouTube
 
 On an Android phone, Pick can appear in YouTube's Share menu once it's installed:
