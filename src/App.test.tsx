@@ -70,6 +70,13 @@ describe("App", () => {
     expect(page).toContain("How to play Gravel");
   });
 
+  it("suggests the song and artist from a shared title", () => {
+    const title = "Gravel - Static Orchard (Guitar Lesson)";
+    const page = html(true, addHash({ link: NEW_LINK, title }));
+    expect(page).toContain('value="Gravel"');
+    expect(page).toContain('value="Static Orchard"');
+  });
+
   it("opens the song that already has a shared link", () => {
     const page = html(true, shared("https://youtu.be/abc123DEF45?si=xYz_789"));
     expect(page).toContain("Already saved");

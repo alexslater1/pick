@@ -23,7 +23,9 @@ On an Android phone, Pick can appear in YouTube's Share menu once it's installed
 1. Open the site in Chrome, then choose **Add to Home screen** and **Install** from its menu.
 2. In YouTube, open a video, press **Share** and choose **Pick**. It may be behind **More**.
 
-The form opens with the link filled in and the video's title above the empty boxes. If I'm logged out, it asks me to log in first and keeps the link.
+The form opens with the link filled in, and the song and artist suggested from the video's title. If I'm logged out, it asks me to log in first and keeps the link.
+
+Pasting a YouTube link into the form suggests them too. Titles vary a lot, so the suggestions need checking. The artist is left empty when the title doesn't seem to name one, and anything I've typed is never replaced.
 
 ## Change a song
 

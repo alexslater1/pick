@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { readSongForm, type NewSong } from "../lib/songForm.ts";
 import type { Tuning } from "../lib/songs.ts";
+import type { Suggestion } from "../lib/suggest.ts";
 import "../styles/form.css";
 
 const CAPO_FRETS = Array.from({ length: 12 }, (_, i) => i + 1);
@@ -10,6 +11,8 @@ interface SongFormProps {
   song: NewSong;
   tunings: Tuning[];
   videoTitle?: string;
+  /** Fills the title and artist until something is typed in them. */
+  suggestion?: Suggestion;
   onLinkChange?(link: string): void;
   /** Saves the song, or returns a message saying why it couldn't. */
   onSave(song: NewSong): Promise<string | null>;
@@ -17,7 +20,10 @@ interface SongFormProps {
 
 /** The fields of a song, whether it's new or being changed. */
 export function SongForm(props: SongFormProps) {
-  const { song, tunings, videoTitle, onLinkChange, onSave } = props;
+  const { song, tunings, videoTitle, suggestion, onLinkChange, onSave } = props;
+  // Null until typed in, so a suggestion never replaces what was typed
+  const [title, setTitle] = useState<string | null>(null);
+  const [artist, setArtist] = useState<string | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -58,7 +64,8 @@ export function SongForm(props: SongFormProps) {
         Title
         <input
           name="title"
-          defaultValue={song.title}
+          value={title ?? (song.title || suggestion?.title || "")}
+          onChange={(e) => setTitle(e.target.value)}
           autoComplete="off"
           pattern=".*\S.*"
           title="The song's title"
@@ -69,7 +76,8 @@ export function SongForm(props: SongFormProps) {
         Artist
         <input
           name="artist"
-          defaultValue={song.artist ?? ""}
+          value={artist ?? (song.artist || suggestion?.artist || "")}
+          onChange={(e) => setArtist(e.target.value)}
           autoComplete="off"
         />
       </label>

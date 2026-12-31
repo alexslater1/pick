@@ -2,8 +2,10 @@ import { useState } from "react";
 import { SongForm } from "../components/SongForm.tsx";
 import { SongRow } from "../components/SongRow.tsx";
 import { addSong, type Library } from "../data/songs.ts";
-import { findByLink } from "../lib/link.ts";
+import { useVideoTitle } from "../data/useVideoTitle.ts";
+import { findByLink, youtubeId } from "../lib/link.ts";
 import type { NewSong } from "../lib/songForm.ts";
+import { suggestSong } from "../lib/suggest.ts";
 
 interface AddSongProps extends Library {
   /** Empty unless the form was opened by sharing. */
@@ -16,6 +18,9 @@ interface AddSongProps extends Library {
 export function AddSong(props: AddSongProps) {
   const { songs, tunings, sharedLink, sharedTitle, onSaved } = props;
   const [link, setLink] = useState(sharedLink);
+  const givenTitle = link === sharedLink ? sharedTitle : "";
+  const loadedTitle = useVideoTitle(link, givenTitle !== "");
+  const videoTitle = givenTitle || loadedTitle;
 
   const existing = findByLink(songs, link);
   if (existing) {
@@ -60,7 +65,8 @@ export function AddSong(props: AddSongProps) {
           wantToLearn: false,
         }}
         tunings={tunings}
-        videoTitle={sharedTitle}
+        videoTitle={videoTitle}
+        suggestion={youtubeId(link) ? suggestSong(videoTitle) : undefined}
         onLinkChange={setLink}
         onSave={save}
       />
