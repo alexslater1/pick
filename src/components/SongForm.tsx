@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSongOrder } from "../data/useSongOrder.ts";
 import { readSongForm, type NewSong } from "../lib/songForm.ts";
 import type { Tuning } from "../lib/songs.ts";
 import type { Suggestion } from "../lib/suggest.ts";
@@ -24,8 +25,12 @@ export function SongForm(props: SongFormProps) {
   // Null until typed in or swapped, so a suggestion never replaces a change
   const [changedTitle, setTitle] = useState<string | null>(null);
   const [changedArtist, setArtist] = useState<string | null>(null);
-  const title = changedTitle ?? (song.title || suggestion?.title || "");
-  const artist = changedArtist ?? (song.artist || suggestion?.artist || "");
+  const suggested = useSongOrder(
+    suggestion,
+    changedTitle !== null || changedArtist !== null,
+  );
+  const title = changedTitle ?? (song.title || suggested.title);
+  const artist = changedArtist ?? (song.artist || suggested.artist);
   const [problem, setProblem] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
