@@ -12,14 +12,18 @@ The site is at [alexslater1.github.io/pick](https://alexslater1.github.io/pick/)
 - Choosing a tuning hides everything else, in every tab, until it's set back to **Any** or the app is closed.
 - Choosing a song opens its tutorial.
 
-## Add a tutorial from YouTube
+## Add a song
+
+Once I'm logged in, **Add song** opens a form. Only the title is needed. If a song already has the link, the app shows that song instead, and different links to the same YouTube video count as one.
+
+### From YouTube
 
 On an Android phone, Pick can appear in YouTube's Share menu once it's installed:
 
 1. Open the site in Chrome, then choose **Add to Home screen** and **Install** from its menu.
 2. In YouTube, open a video, press **Share** and choose **Pick**. It may be behind **More**.
 
-If I'm logged out, it asks me to log in first and keeps the link. For now Pick only shows the link and title it was sent. It can't save them yet.
+The form opens with the link filled in and the video's title above the empty boxes. If I'm logged out, it asks me to log in first and keeps the link.
 
 ## Log in
 

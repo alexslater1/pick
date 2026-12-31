@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { SongRow } from "../components/SongRow.tsx";
 import type { Library } from "../data/songs.ts";
 import { songsToShow, type Tab } from "../lib/songs.ts";
@@ -12,10 +11,16 @@ const TABS: { value: Tab; label: string }[] = [
   { value: "all", label: "All" },
 ];
 
+interface SongListProps extends Library {
+  tab: Tab;
+  tuningId: number | null;
+  onTabChange(tab: Tab): void;
+  onTuningChange(tuningId: number | null): void;
+}
+
 /** Every song, narrowed down by tab and tuning. */
-export function SongList({ songs, tunings }: Library) {
-  const [tab, setTab] = useState<Tab>("want_to_learn");
-  const [tuningId, setTuningId] = useState<number | null>(null);
+export function SongList(props: SongListProps) {
+  const { songs, tunings, tab, tuningId, onTabChange, onTuningChange } = props;
   const shown = songsToShow(songs, tab, tuningId);
   const chosen = tunings.find((tuning) => tuning.id === tuningId);
 
@@ -31,7 +36,7 @@ export function SongList({ songs, tunings }: Library) {
             key={value}
             type="button"
             aria-pressed={value === tab}
-            onClick={() => setTab(value)}
+            onClick={() => onTabChange(value)}
           >
             {label}
           </button>
@@ -41,7 +46,7 @@ export function SongList({ songs, tunings }: Library) {
         Tuning
         <select
           value={tuningId ?? ""}
-          onChange={(e) => setTuningId(Number(e.target.value) || null)}
+          onChange={(e) => onTuningChange(Number(e.target.value) || null)}
         >
           <option value="">Any</option>
           {tunings.map(({ id, name, notes }) => (

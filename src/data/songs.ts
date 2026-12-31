@@ -1,3 +1,4 @@
+import type { NewSong } from "../lib/songForm.ts";
 import type { Song, Tuning } from "../lib/songs.ts";
 import { supabase } from "./supabase.ts";
 
@@ -26,4 +27,20 @@ export async function loadLibrary(): Promise<Library> {
       .throwOnError(),
   ]);
   return { songs: songs.data, tunings: tunings.data };
+}
+
+/** Saves a new song, or returns a message saying why it couldn't. */
+export async function addSong(song: NewSong): Promise<string | null> {
+  const { error } = await supabase.from("songs").insert({
+    title: song.title,
+    artist: song.artist,
+    tuning_id: song.tuningId,
+    capo: song.capo,
+    link: song.link,
+    stage: song.stage,
+    want_to_learn: song.wantToLearn,
+  });
+  if (!error) return null;
+  console.error(error);
+  return "Couldn't save the song. Check your connection and try again.";
 }

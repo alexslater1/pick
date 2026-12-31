@@ -1,6 +1,27 @@
-export type Route = "list" | "login";
+import type { Share } from "./share.ts";
+
+export type Route =
+  | { screen: "list" }
+  | { screen: "login" }
+  | { screen: "add"; link: string; title: string };
 
 /** The screen for an address's hash. Anything unknown is the list. */
 export function parseRoute(hash: string): Route {
-  return hash === "#/login" ? "login" : "list";
+  const [path, query] = hash.split("?", 2);
+  if (path === "#/login") return { screen: "login" };
+  if (path === "#/add") {
+    const params = new URLSearchParams(query);
+    return {
+      screen: "add",
+      link: params.get("link") ?? "",
+      title: params.get("title") ?? "",
+    };
+  }
+  return { screen: "list" };
+}
+
+/** The hash that opens the form for a new song with what was shared. */
+export function addHash({ link, title }: Share): string {
+  const params = new URLSearchParams({ link: link ?? "", title: title ?? "" });
+  return `#/add?${params}`;
 }

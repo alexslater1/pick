@@ -1,42 +1,75 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { LoadError } from "./components/LoadError.tsx";
 import { TopBar } from "./components/TopBar.tsx";
 import { useHash } from "./components/useHash.ts";
 import { useLibrary } from "./data/useLibrary.ts";
 import { useOwner } from "./data/useOwner.ts";
 import { parseRoute } from "./lib/route.ts";
-import { readShare } from "./lib/share.ts";
+import type { NewSong } from "./lib/songForm.ts";
+import type { Tab } from "./lib/songs.ts";
+import { AddSong } from "./pages/AddSong.tsx";
 import { Login } from "./pages/Login.tsx";
-import { SharedLink } from "./pages/SharedLink.tsx";
 import { SongList } from "./pages/SongList.tsx";
 
-/** `query` is the part of the page address after the "?". */
-export default function App({ query }: { query: string }) {
-  const share = readShare(query);
+export default function App() {
   const route = parseRoute(useHash());
   const owner = useOwner();
   const { library, failed, load } = useLibrary();
+  // Kept here so they're still set after visiting another screen
+  const [tab, setTab] = useState<Tab>("want_to_learn");
+  const [tuningId, setTuningId] = useState<number | null>(null);
 
   useEffect(() => {
     // Replaced, so the back button doesn't return to the login screen
-    if (owner && route === "login") window.location.replace("#");
-  }, [owner, route]);
+    if (owner && route.screen === "login") window.location.replace("#");
+  }, [owner, route.screen]);
+
+  function showSaved(song: NewSong) {
+    setTab(song.wantToLearn ? "want_to_learn" : song.stage);
+    // Before loading, or the form would find its own link already saved
+    window.location.replace("#");
+    load();
+  }
 
   function screen() {
-    if (share) {
+    if (route.screen === "login" && !owner) {
+      return <Login reason="Only the owner of this list can change it." />;
+    }
+    if (route.screen === "add") {
       if (owner === null) return <p className="lede">Loading…</p>;
       // The address keeps the link, so it's still there after logging in
-      if (!owner) return <Login reason="Then you can save the shared link." />;
-      return <SharedLink {...share} />;
-    }
-    if (route === "login" && !owner) {
-      return <Login reason="Only the owner of this list can change it." />;
+      if (!owner) return <Login reason="Then you can add the song." />;
+      if (library) {
+        return (
+          <AddSong
+            {...library}
+            sharedLink={route.link}
+            sharedTitle={route.title}
+            onSaved={showSaved}
+          />
+        );
+      }
     }
     return (
       <>
-        <h1>Guitar songs by tuning</h1>
+        <div className="page-head">
+          <h1>Guitar songs by tuning</h1>
+          {owner && (
+            <a className="add-song" href="#/add">
+              Add song
+            </a>
+          )}
+        </div>
         {failed && <LoadError stale={library !== null} onRetry={load} />}
-        {library && <SongList {...library} />}
+        {library && (
+          <SongList
+            {...library}
+            tab={tab}
+            tuningId={tuningId}
+            onTabChange={setTab}
+            onTuningChange={setTuningId}
+          />
+        )}
         {!library && !failed && <p className="lede">Loading songs…</p>}
       </>
     );
