@@ -75,9 +75,16 @@
 }
 
 /* Quieter than Save */
+.form .swap,
 .delete-song button {
   border-color: var(--border);
   color: var(--ink);
+}
+
+.form .swap {
+  justify-self: start;
+  padding: 0 14px;
+  font-weight: 400;
 }
 
 .shared-title {

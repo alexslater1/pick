@@ -25,7 +25,7 @@ On an Android phone, Pick can appear in YouTube's Share menu once it's installed
 
 The form opens with the link filled in, and the song and artist suggested from the video's title. If I'm logged out, it asks me to log in first and keeps the link.
 
-Pasting a YouTube link into the form suggests them too. Titles vary a lot, so the suggestions need checking. The artist is left empty when the title doesn't seem to name one, and anything I've typed is never replaced.
+Pasting a YouTube link into the form suggests them too. Titles vary a lot, so the suggestions need checking. The artist is left empty when the title doesn't seem to name one, and anything I've typed is never replaced. **Swap title and artist** is for when they come out the wrong way round.
 
 ## Change a song
 

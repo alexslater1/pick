@@ -21,11 +21,18 @@ interface SongFormProps {
 /** The fields of a song, whether it's new or being changed. */
 export function SongForm(props: SongFormProps) {
   const { song, tunings, videoTitle, suggestion, onLinkChange, onSave } = props;
-  // Null until typed in, so a suggestion never replaces what was typed
-  const [title, setTitle] = useState<string | null>(null);
-  const [artist, setArtist] = useState<string | null>(null);
+  // Null until typed in or swapped, so a suggestion never replaces a change
+  const [changedTitle, setTitle] = useState<string | null>(null);
+  const [changedArtist, setArtist] = useState<string | null>(null);
+  const title = changedTitle ?? (song.title || suggestion?.title || "");
+  const artist = changedArtist ?? (song.artist || suggestion?.artist || "");
   const [problem, setProblem] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+
+  function swap() {
+    setTitle(artist);
+    setArtist(title);
+  }
 
   async function submit(form: FormData) {
     setBusy(true);
@@ -64,7 +71,7 @@ export function SongForm(props: SongFormProps) {
         Title
         <input
           name="title"
-          value={title ?? (song.title || suggestion?.title || "")}
+          value={title}
           onChange={(e) => setTitle(e.target.value)}
           autoComplete="off"
           pattern=".*\S.*"
@@ -72,11 +79,19 @@ export function SongForm(props: SongFormProps) {
           required
         />
       </label>
+      <button
+        type="button"
+        className="swap"
+        disabled={!title && !artist}
+        onClick={swap}
+      >
+        Swap title and artist
+      </button>
       <label>
         Artist
         <input
           name="artist"
-          value={artist ?? (song.artist || suggestion?.artist || "")}
+          value={artist}
           onChange={(e) => setArtist(e.target.value)}
           autoComplete="off"
         />
