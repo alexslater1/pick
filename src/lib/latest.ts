@@ -1,6 +1,7 @@
 /**
- * Makes a function that loads something each time it's called. A slow answer
- * is dropped if a later call has already finished, as it would be out of date.
+ * Makes a function that loads something each time it's called. An answer is
+ * dropped once a later call has started, as it may be from before a change that
+ * the later one was made to pick up.
  */
 export function keepLatest<T>(
   load: () => Promise<T>,
@@ -8,16 +9,13 @@ export function keepLatest<T>(
   onFailed: (error: unknown) => void,
 ): () => void {
   let calls = 0;
-  let finished = 0;
 
   return () => {
     const call = ++calls;
     const ifLatest =
       <V>(show: (value: V) => void) =>
       (value: V) => {
-        if (call < finished) return;
-        finished = call;
-        show(value);
+        if (call === calls) show(value);
       };
     load().then(ifLatest(onLoaded), ifLatest(onFailed));
   };

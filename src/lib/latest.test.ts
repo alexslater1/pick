@@ -28,13 +28,14 @@ function loadTwice() {
 const settled = () => new Promise((resolve) => setTimeout(resolve));
 
 describe("keepLatest", () => {
-  it("shows each answer when they arrive in order", async () => {
+  it("drops an answer that arrives while a later one is on its way", async () => {
     const { first, second, shown } = loadTwice();
     first.resolve("old");
     await settled();
+    expect(shown).not.toHaveBeenCalled();
     second.resolve("new");
     await settled();
-    expect(shown.mock.calls).toEqual([["old"], ["new"]]);
+    expect(shown.mock.calls).toEqual([["new"]]);
   });
 
   it("drops an answer that arrives after a later one", async () => {
