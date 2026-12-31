@@ -5,6 +5,7 @@ import { addSong, type Library } from "../data/songs.ts";
 import { useVideoTitle } from "../data/useVideoTitle.ts";
 import { findByLink, youtubeId } from "../lib/link.ts";
 import type { NewSong } from "../lib/songForm.ts";
+import type { QuickChange, Song } from "../lib/songs.ts";
 import { suggestSong } from "../lib/suggest.ts";
 
 interface AddSongProps extends Library {
@@ -12,11 +13,13 @@ interface AddSongProps extends Library {
   sharedLink: string;
   sharedTitle: string;
   onSaved(id: number, song: NewSong): void;
+  /** Changes the song that already has the link. */
+  onChange(song: Song, change: QuickChange): void;
 }
 
 /** The form for a new song, or the song that already has its link. */
 export function AddSong(props: AddSongProps) {
-  const { songs, tunings, sharedLink, sharedTitle, onSaved } = props;
+  const { songs, tunings, sharedLink, sharedTitle, onSaved, onChange } = props;
   const [link, setLink] = useState(sharedLink);
   const givenTitle = link === sharedLink ? sharedTitle : "";
   const loadedTitle = useVideoTitle(link, givenTitle !== "");
@@ -32,7 +35,7 @@ export function AddSong(props: AddSongProps) {
           <SongRow
             song={existing}
             tuning={tunings.find((tuning) => tuning.id === existing.tuningId)}
-            editable
+            onChange={(change) => onChange(existing, change)}
           />
         </ul>
         <p>

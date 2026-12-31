@@ -7,7 +7,13 @@ export interface Tuning {
   notes: string;
 }
 
-export type Stage = "not_started" | "learning" | "can_play";
+export const STAGES = [
+  { value: "not_started", label: "Not started" },
+  { value: "learning", label: "Learning" },
+  { value: "can_play", label: "Can play" },
+] as const;
+
+export type Stage = (typeof STAGES)[number]["value"];
 
 export const TAGS = [
   { value: "strumming", label: "Strumming" },
@@ -30,6 +36,14 @@ export interface Song {
   wantToLearn: boolean;
   tags: Tag[];
   coverUrl: string | null;
+}
+
+/** What can be changed from the list, without the form. */
+export type QuickChange = Partial<Pick<Song, "stage" | "wantToLearn">>;
+
+export interface UnsavedChange {
+  songId: number;
+  change: QuickChange;
 }
 
 export type Tab = "want_to_learn" | Stage | "all";
@@ -77,6 +91,15 @@ function matches({ title, artist }: Song, search: string): boolean {
   return unaccented(search)
     .split(/[^\p{L}\p{N}]+/u)
     .every((word) => names.includes(word));
+}
+
+/** The songs as they'll be once these changes are saved, oldest change first. */
+export function withChanges(songs: Song[], changes: UnsavedChange[]): Song[] {
+  return songs.map((song) =>
+    changes
+      .filter(({ songId }) => songId === song.id)
+      .reduce((changed, { change }) => ({ ...changed, ...change }), song),
+  );
 }
 
 /** Whether two versions of a song have the same title and artist. */

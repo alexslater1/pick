@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   describeSetup,
   songsToShow,
+  withChanges,
   type Filters,
   type Song,
 } from "./songs.ts";
@@ -139,6 +140,34 @@ describe("searching", () => {
   it("keeps to the tab and tuning", () => {
     expect(found("lantern", { tab: "learning" })).toEqual([2]);
     expect(found("lantern", { tuningId: DROP_D })).toEqual([3]);
+  });
+});
+
+describe("withChanges", () => {
+  it("changes only the field and song it's given", () => {
+    const changed = withChanges(SONGS, [
+      { songId: 5, change: { wantToLearn: true } },
+    ]);
+    expect(changed[1]).toEqual({ ...SONGS[1], wantToLearn: true });
+    expect(changed.filter((song, i) => song !== SONGS[i])).toHaveLength(1);
+  });
+
+  it("puts several changes to one song together, keeping the last", () => {
+    const [changed] = withChanges(
+      [song(1)],
+      [
+        { songId: 1, change: { stage: "learning" } },
+        { songId: 1, change: { wantToLearn: true } },
+        { songId: 1, change: { stage: "can_play" } },
+      ],
+    );
+    expect(changed).toEqual(song(1, { stage: "can_play", wantToLearn: true }));
+  });
+
+  it("ignores a change to a song that's gone", () => {
+    expect(
+      withChanges(SONGS, [{ songId: 99, change: { stage: "learning" } }]),
+    ).toEqual(SONGS);
   });
 });
 

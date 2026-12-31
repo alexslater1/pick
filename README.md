@@ -37,7 +37,9 @@ Once a song with an artist is saved, the app asks MusicBrainz for the artist's e
 
 ## Change a song
 
-**Edit**, beside each song, opens the same form with everything filled in. Changing the title or artist looks for a new cover. **Delete song** is at the bottom, and asks first.
+Once I'm logged in, each song in the list has a menu for its stage and a star for want to learn. Both save straight away. If one can't be saved, the song goes back to how it was and a message says so.
+
+**Edit**, beside them, opens the same form with everything filled in. Changing the title or artist looks for a new cover. **Delete song** is at the bottom, and asks first.
 
 ## Log in
 

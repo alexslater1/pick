@@ -4,6 +4,8 @@ import {
   songsToShow,
   TAGS,
   type Filters,
+  type QuickChange,
+  type Song,
   type Tab,
   type Tag,
 } from "../lib/songs.ts";
@@ -19,13 +21,14 @@ const TABS: { value: Tab; label: string }[] = [
 
 interface SongListProps extends Library {
   filters: Filters;
-  editable: boolean;
   onFilter(filters: Filters): void;
+  /** Left out for visitors, who can't change anything. */
+  onChange?(song: Song, change: QuickChange): void;
 }
 
 /** Every song, narrowed down by tab, tuning, style and search. */
 export function SongList(props: SongListProps) {
-  const { songs, tunings, filters, editable, onFilter } = props;
+  const { songs, tunings, filters, onFilter, onChange } = props;
   const shown = songsToShow(songs, filters);
   const tuning = tunings.find(({ id }) => id === filters.tuningId);
   const tag = TAGS.find(({ value }) => value === filters.tag);
@@ -107,7 +110,7 @@ export function SongList(props: SongListProps) {
               key={song.id}
               song={song}
               tuning={tunings.find((tuning) => tuning.id === song.tuningId)}
-              editable={editable}
+              onChange={onChange && ((change) => onChange(song, change))}
             />
           ))}
         </ul>

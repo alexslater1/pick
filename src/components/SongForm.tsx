@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useSongOrder } from "../data/useSongOrder.ts";
 import { readSongForm, type NewSong } from "../lib/songForm.ts";
-import { TAGS, type Tuning } from "../lib/songs.ts";
+import { STAGES, TAGS, type Tuning } from "../lib/songs.ts";
 import type { Suggestion } from "../lib/suggest.ts";
 import "../styles/form.css";
 
@@ -126,9 +126,11 @@ export function SongForm(props: SongFormProps) {
       <label>
         Stage
         <select name="stage" defaultValue={song.stage}>
-          <option value="not_started">Not started</option>
-          <option value="learning">Learning</option>
-          <option value="can_play">Can play</option>
+          {STAGES.map(({ value, label }) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
         </select>
       </label>
       <label className="checkbox">

@@ -1,0 +1,32 @@
+.save-problem {
+  position: fixed;
+  inset: auto 16px 16px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  border: 1px solid var(--accent-text);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.save-problem p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.save-problem button {
+  flex: none;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}

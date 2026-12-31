@@ -41,6 +41,9 @@ vi.mock("./data/useLibrary.ts", () => ({
     library: { songs: [PAPER_BOATS, LANTERNS, GRAVEL], tunings: [] },
     failed: false,
     load: vi.fn(),
+    changeSong: vi.fn(),
+    saveProblem: null,
+    dismissSaveProblem: vi.fn(),
   }),
 }));
 
@@ -63,14 +66,16 @@ describe("App", () => {
     expect(page).not.toContain("Lanterns");
   });
 
-  it.each(["Add song", "Edit Paper Boats"])(
-    "only offers %j to the owner",
-    (control) => {
-      expect(html(true)).toContain(control);
-      expect(html(false)).not.toContain(control);
-      expect(html(null)).not.toContain(control);
-    },
-  );
+  it.each([
+    "Add song",
+    "Edit Paper Boats",
+    "Stage of Paper Boats",
+    "Want to learn Paper Boats",
+  ])("only offers %j to the owner", (control) => {
+    expect(html(true)).toContain(control);
+    expect(html(false)).not.toContain(control);
+    expect(html(null)).not.toContain(control);
+  });
 
   it("fills in a shared link and shows its title", () => {
     const page = html(true, shared(NEW_LINK));

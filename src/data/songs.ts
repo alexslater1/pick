@@ -1,9 +1,16 @@
 import type { NewSong } from "../lib/songForm.ts";
-import { isSameSong, type Song, type Tuning } from "../lib/songs.ts";
+import {
+  isSameSong,
+  type QuickChange,
+  type Song,
+  type Tuning,
+} from "../lib/songs.ts";
 import { supabase } from "./supabase.ts";
 
 const SAVE_FAILED =
   "Couldn't save the song. Check your connection and try again.";
+
+const LONGEST_QUICK_SAVE_MS = 15_000;
 
 export interface Library {
   /** Newest first. */
@@ -66,6 +73,29 @@ export async function updateSong(
   }
   // Changing a song that isn't there doesn't count as an error
   if (data.length === 0) return "This song has been deleted.";
+  return null;
+}
+
+/**
+ * Saves only what was changed from the list, so an edit made on another device
+ * is kept. Returns a message if it couldn't.
+ */
+export async function saveQuickChange(
+  { id, title }: Song,
+  { stage, wantToLearn }: QuickChange,
+): Promise<string | null> {
+  const { data, error } = await supabase
+    .from("songs")
+    // Whichever is undefined is left out of the request
+    .update({ stage, want_to_learn: wantToLearn })
+    .eq("id", id)
+    .select("id")
+    .abortSignal(AbortSignal.timeout(LONGEST_QUICK_SAVE_MS));
+  if (error) {
+    console.error(error);
+    return `Couldn't change “${title}”. Check your connection and try again.`;
+  }
+  if (data.length === 0) return `“${title}” has been deleted.`;
   return null;
 }
 

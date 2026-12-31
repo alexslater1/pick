@@ -51,38 +51,45 @@
   color: var(--ink);
 }
 
-@media (min-width: 520px) {
-  .song-row {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-  }
-
-  .song-row .cover {
-    grid-row: 1;
-  }
-
-  .song-setup {
-    display: block;
-    grid-area: 1 / 3;
-    max-width: 240px;
-    text-align: right;
-  }
+/* Above the link that covers the row */
+.song-controls {
+  position: relative;
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
 }
 
-/* Above the link that covers the row */
-.edit-song {
-  position: relative;
-  grid-row: 1 / 3;
-  grid-column: 3;
+/* 16px text, as anything smaller would make iPhones zoom in */
+.song-controls select {
+  height: 36px;
+  margin-right: auto;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.song-controls button,
+.song-controls a {
   display: grid;
   place-items: center;
-  align-self: center;
   min-width: 44px;
   height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--accent-text);
   font-size: 14px;
+  cursor: pointer;
 }
 
-.mark {
+.star {
   width: 15px;
   height: 15px;
   margin-left: 6px;
@@ -90,8 +97,38 @@
   vertical-align: -1px;
 }
 
+.song-controls .star {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  overflow: visible;
+  stroke: var(--accent-text);
+}
+
+.song-controls [aria-pressed="false"] .star {
+  fill: none;
+  stroke: var(--ink-2);
+}
+
 @media (min-width: 520px) {
-  .edit-song {
-    grid-area: 1 / 4;
+  .song-row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .song-row:not(.editable) .cover {
+    grid-row: 1;
+  }
+
+  .song-row:not(.editable) .song-setup {
+    display: block;
+    grid-area: 1 / 3;
+    max-width: 240px;
+    text-align: right;
+  }
+
+  .song-controls {
+    grid-area: 1 / 3 / 3;
+    align-self: center;
+    margin-top: 0;
   }
 }

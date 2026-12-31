@@ -30,7 +30,6 @@ function html(songs: Song[], filters: Partial<Filters> = {}) {
         search: "",
         ...filters,
       }}
-      editable={false}
       onFilter={() => {}}
     />,
   );

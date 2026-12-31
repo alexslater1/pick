@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { LoadError } from "./components/LoadError.tsx";
+import { SaveProblem } from "./components/SaveProblem.tsx";
 import { TopBar } from "./components/TopBar.tsx";
 import { useHash } from "./components/useHash.ts";
 import { findCover } from "./data/covers.ts";
@@ -16,7 +17,8 @@ import { SongList } from "./pages/SongList.tsx";
 export default function App() {
   const route = parseRoute(useHash());
   const owner = useOwner();
-  const { library, failed, load } = useLibrary();
+  const { library, failed, load, changeSong, saveProblem, dismissSaveProblem } =
+    useLibrary();
   // Kept here so they're still set after visiting another screen
   const [filters, setFilters] = useState<Filters>({
     tab: "want_to_learn",
@@ -64,6 +66,7 @@ export default function App() {
             sharedLink={route.link}
             sharedTitle={route.title}
             onSaved={showSaved}
+            onChange={changeSong}
           />
         );
       }
@@ -98,8 +101,8 @@ export default function App() {
           <SongList
             {...library}
             filters={filters}
-            editable={owner === true}
             onFilter={setFilters}
+            onChange={owner ? changeSong : undefined}
           />
         )}
         {!library && !failed && <p className="lede">Loading songs…</p>}
@@ -111,6 +114,9 @@ export default function App() {
     <>
       <TopBar owner={owner} />
       <main>{screen()}</main>
+      {saveProblem && (
+        <SaveProblem message={saveProblem} onDismiss={dismissSaveProblem} />
+      )}
     </>
   );
 }
