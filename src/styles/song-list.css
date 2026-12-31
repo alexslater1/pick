@@ -45,19 +45,23 @@
   }
 }
 
-.tuning-picker {
-  display: flex;
-  align-items: center;
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) auto;
+  justify-content: start;
   gap: 12px;
   margin-bottom: 8px;
+}
+
+.filters label {
+  display: grid;
+  gap: 4px;
   color: var(--ink-2);
 }
 
 /* 16px text, as anything smaller would make iPhones zoom in */
-.tuning-picker select {
-  flex: 1;
-  min-width: 0;
-  max-width: 360px;
+.filters select {
+  width: 100%;
   height: 44px;
   padding: 0 10px;
   border: 1px solid var(--border);
@@ -69,7 +73,7 @@
   cursor: pointer;
 }
 
-.tuning-picker.chosen select {
+.filters .chosen select {
   border-color: var(--accent-text);
 }
 
@@ -79,6 +83,6 @@
   list-style: none;
 }
 
-.tuning-picker + .lede {
+.filters + .lede {
   margin-top: 24px;
 }

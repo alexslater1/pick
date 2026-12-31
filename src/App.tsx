@@ -7,7 +7,7 @@ import { useLibrary } from "./data/useLibrary.ts";
 import { useOwner } from "./data/useOwner.ts";
 import { parseRoute } from "./lib/route.ts";
 import type { NewSong } from "./lib/songForm.ts";
-import type { Tab } from "./lib/songs.ts";
+import type { Filters } from "./lib/songs.ts";
 import { AddSong } from "./pages/AddSong.tsx";
 import { EditSong } from "./pages/EditSong.tsx";
 import { Login } from "./pages/Login.tsx";
@@ -18,8 +18,11 @@ export default function App() {
   const owner = useOwner();
   const { library, failed, load } = useLibrary();
   // Kept here so they're still set after visiting another screen
-  const [tab, setTab] = useState<Tab>("want_to_learn");
-  const [tuningId, setTuningId] = useState<number | null>(null);
+  const [filters, setFilters] = useState<Filters>({
+    tab: "want_to_learn",
+    tuningId: null,
+    tag: null,
+  });
 
   useEffect(() => {
     // Replaced, so the back button doesn't return to the login screen
@@ -27,7 +30,8 @@ export default function App() {
   }, [owner, route.screen]);
 
   function showSaved(id: number, song: NewSong) {
-    setTab(song.wantToLearn ? "want_to_learn" : song.stage);
+    const tab = song.wantToLearn ? "want_to_learn" : song.stage;
+    setFilters((filters) => ({ ...filters, tab }));
     backToList();
     addCover(id, song);
   }
@@ -92,11 +96,9 @@ export default function App() {
         {library && (
           <SongList
             {...library}
-            tab={tab}
-            tuningId={tuningId}
+            filters={filters}
             editable={owner === true}
-            onTabChange={setTab}
-            onTuningChange={setTuningId}
+            onFilter={setFilters}
           />
         )}
         {!library && !failed && <p className="lede">Loading songs…</p>}

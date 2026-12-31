@@ -14,6 +14,7 @@ function song(id: number, link: string | null): Song {
     link,
     stage: "not_started",
     wantToLearn: false,
+    tags: [],
     coverUrl: null,
   };
 }

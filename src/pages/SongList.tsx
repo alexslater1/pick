@@ -1,6 +1,12 @@
 import { SongRow } from "../components/SongRow.tsx";
 import type { Library } from "../data/songs.ts";
-import { songsToShow, type Tab } from "../lib/songs.ts";
+import {
+  songsToShow,
+  TAGS,
+  type Filters,
+  type Tab,
+  type Tag,
+} from "../lib/songs.ts";
 import "../styles/song-list.css";
 
 const TABS: { value: Tab; label: string }[] = [
@@ -12,23 +18,25 @@ const TABS: { value: Tab; label: string }[] = [
 ];
 
 interface SongListProps extends Library {
-  tab: Tab;
-  tuningId: number | null;
+  filters: Filters;
   editable: boolean;
-  onTabChange(tab: Tab): void;
-  onTuningChange(tuningId: number | null): void;
+  onFilter(filters: Filters): void;
 }
 
-/** Every song, narrowed down by tab and tuning. */
+/** Every song, narrowed down by tab, tuning and style. */
 export function SongList(props: SongListProps) {
-  const { songs, tunings, tab, tuningId, editable } = props;
-  const { onTabChange, onTuningChange } = props;
-  const shown = songsToShow(songs, tab, tuningId);
-  const chosen = tunings.find((tuning) => tuning.id === tuningId);
+  const { songs, tunings, filters, editable, onFilter } = props;
+  const shown = songsToShow(songs, filters);
+  const tuning = tunings.find(({ id }) => id === filters.tuningId);
+  const tag = TAGS.find(({ value }) => value === filters.tag);
 
   let empty = "No songs in this tab yet.";
-  if (tab === "all") empty = "There are no songs here yet.";
-  if (chosen) empty = `No songs in ${chosen.name} in this tab.`;
+  if (filters.tab === "all") empty = "There are no songs here yet.";
+  if (tuning || tag) {
+    const inTuning = tuning ? ` in ${tuning.name}` : "";
+    const tagged = tag ? ` tagged ${tag.label.toLowerCase()}` : "";
+    empty = `No songs${inTuning}${tagged} in this tab.`;
+  }
 
   return (
     <>
@@ -37,27 +45,47 @@ export function SongList(props: SongListProps) {
           <button
             key={value}
             type="button"
-            aria-pressed={value === tab}
-            onClick={() => onTabChange(value)}
+            aria-pressed={value === filters.tab}
+            onClick={() => onFilter({ ...filters, tab: value })}
           >
             {label}
           </button>
         ))}
       </div>
-      <label className={chosen ? "tuning-picker chosen" : "tuning-picker"}>
-        Tuning
-        <select
-          value={tuningId ?? ""}
-          onChange={(e) => onTuningChange(Number(e.target.value) || null)}
-        >
-          <option value="">Any</option>
-          {tunings.map(({ id, name, notes }) => (
-            <option key={id} value={id}>
-              {name} ({notes})
-            </option>
-          ))}
-        </select>
-      </label>
+      <div className="filters">
+        <label className={tuning && "chosen"}>
+          Tuning
+          <select
+            value={filters.tuningId ?? ""}
+            onChange={(e) =>
+              onFilter({ ...filters, tuningId: Number(e.target.value) || null })
+            }
+          >
+            <option value="">Any</option>
+            {tunings.map(({ id, name, notes }) => (
+              <option key={id} value={id}>
+                {name} ({notes})
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className={tag && "chosen"}>
+          Style
+          <select
+            value={filters.tag ?? ""}
+            onChange={(e) =>
+              onFilter({ ...filters, tag: (e.target.value as Tag) || null })
+            }
+          >
+            <option value="">Any</option>
+            {TAGS.map(({ value, label }) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
       {shown.length > 0 ? (
         <ul className="song-list">
           {shown.map((song) => (

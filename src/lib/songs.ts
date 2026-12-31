@@ -7,6 +7,16 @@ export interface Tuning {
 
 export type Stage = "not_started" | "learning" | "can_play";
 
+export const TAGS = [
+  { value: "strumming", label: "Strumming" },
+  { value: "barre_chords", label: "Barre chords" },
+  { value: "fingerpicking", label: "Fingerpicking" },
+  { value: "riffs", label: "Riffs" },
+] as const;
+
+/** A style of playing. */
+export type Tag = (typeof TAGS)[number]["value"];
+
 export interface Song {
   id: number;
   title: string;
@@ -16,23 +26,31 @@ export interface Song {
   link: string | null;
   stage: Stage;
   wantToLearn: boolean;
+  tags: Tag[];
   coverUrl: string | null;
 }
 
 export type Tab = "want_to_learn" | Stage | "all";
 
+/** What the list is narrowed down to. Null means any. */
+export interface Filters {
+  tab: Tab;
+  tuningId: number | null;
+  tag: Tag | null;
+}
+
 /**
- * The songs to show in a tab, with the ones marked want to learn first and
- * otherwise in the order given. Choosing a tuning hides songs without one.
+ * The songs that fit every filter, with the ones marked want to learn first
+ * and otherwise in the order given. Choosing a tuning hides songs without one.
  */
 export function songsToShow(
   songs: Song[],
-  tab: Tab,
-  tuningId: number | null,
+  { tab, tuningId, tag }: Filters,
 ): Song[] {
   return songs
     .filter((song) => inTab(song, tab))
     .filter((song) => tuningId === null || song.tuningId === tuningId)
+    .filter((song) => tag === null || song.tags.includes(tag))
     .sort((a, b) => Number(b.wantToLearn) - Number(a.wantToLearn));
 }
 

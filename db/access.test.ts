@@ -64,6 +64,7 @@ const ADD = [
 ];
 const CHANGE = [
   "update pick.songs set title = 'Lanterns'",
+  "update pick.songs set tags = '{riffs}'",
   "update pick.tunings set notes = 'E A E A C# E' where name = 'Open G'",
   "delete from pick.songs",
   "delete from pick.tunings where name = 'Open G'",
@@ -109,6 +110,15 @@ describe("the owner", () => {
     expect((await runAs(owner, query)).affectedRows).toBe(1);
   });
 
+  it("can give a song several tags, or none", async () => {
+    const add = "insert into pick.songs (title, tags) values";
+    const all = "'{strumming,barre_chords,fingerpicking,riffs}'";
+    for (const tags of [all, "'{}'", "default"]) {
+      const query = `${add} ('Lanterns', ${tags})`;
+      expect((await runAs(owner, query)).affectedRows).toBe(1);
+    }
+  });
+
   it("can't delete a tuning that a song uses", async () => {
     await expect(
       runAs(owner, "delete from pick.tunings where name = 'Drop D'"),
@@ -130,6 +140,8 @@ describe("the owner", () => {
     ["capo", "13"],
     ["link", "'javascript:alert(1)'"],
     ["stage", "'finished'"],
+    ["tags", "'{riffs,shredding}'"],
+    ["tags", "'{null}'"],
     ["cover_url", "'https://example.com/cover.jpg'"],
     ["cover_url", "'https://coverartarchive.org.example.com/cover.jpg'"],
   ])("can't set a song's %s to %s", async (column, value) => {

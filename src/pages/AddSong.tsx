@@ -64,6 +64,7 @@ export function AddSong(props: AddSongProps) {
           link: sharedLink,
           stage: "not_started",
           wantToLearn: false,
+          tags: [],
         }}
         tunings={tunings}
         videoTitle={videoTitle}

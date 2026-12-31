@@ -65,6 +65,20 @@
   accent-color: var(--accent-text);
 }
 
+.form fieldset {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 16px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.form legend {
+  padding: 0;
+  color: var(--ink-2);
+}
+
 .delete-song {
   display: grid;
   gap: 16px;

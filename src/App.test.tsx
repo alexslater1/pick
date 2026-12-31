@@ -15,6 +15,7 @@ const PAPER_BOATS: Song = {
   link: "https://www.youtube.com/watch?v=abc123DEF45",
   stage: "learning",
   wantToLearn: true,
+  tags: ["riffs"],
   coverUrl: null,
 };
 const LANTERNS: Song = {
@@ -96,7 +97,9 @@ describe("App", () => {
     expect(page).toContain('value="Paper Boats"');
     expect(page).toContain('value="The Tin Harbour"');
     expect(page).toMatch(/<option value="learning" selected/);
-    expect(page).toMatch(/type="checkbox"[^>]* checked/);
+    expect(page).toMatch(/<input[^>]* name="wantToLearn"[^>]* checked/);
+    expect(page).toMatch(/<input[^>]* name="tags" checked="" value="riffs"/);
+    expect(page.match(/name="tags" checked/g)).toHaveLength(1);
     expect(page).toContain("Delete song");
   });
 

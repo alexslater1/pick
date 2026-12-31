@@ -1,6 +1,6 @@
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import type { Song } from "../lib/songs.ts";
+import type { Filters, Song } from "../lib/songs.ts";
 import { SongList } from "./SongList.tsx";
 
 const TUNINGS = [{ id: 1, name: "Standard", notes: "E A D G B E" }];
@@ -14,19 +14,18 @@ const PAPER_BOATS: Song = {
   link: "https://youtu.be/abc123DEF45",
   stage: "learning",
   wantToLearn: true,
+  tags: ["strumming"],
   coverUrl: null,
 };
 
-function html(songs: Song[]) {
+function html(songs: Song[], filters: Partial<Filters> = {}) {
   return renderToString(
     <SongList
       songs={songs}
       tunings={TUNINGS}
-      tab="want_to_learn"
-      tuningId={null}
+      filters={{ tab: "want_to_learn", tuningId: null, tag: null, ...filters }}
       editable={false}
-      onTabChange={() => {}}
-      onTuningChange={() => {}}
+      onFilter={() => {}}
     />,
   );
 }
@@ -62,5 +61,11 @@ describe("SongList", () => {
 
   it("says when there's nothing to show", () => {
     expect(html([])).toContain("No songs in this tab yet.");
+    expect(html([PAPER_BOATS], { tag: "barre_chords" })).toContain(
+      "No songs tagged barre chords in this tab.",
+    );
+    expect(html([PAPER_BOATS], { tuningId: 1, tag: "riffs" })).toContain(
+      "No songs in Standard tagged riffs in this tab.",
+    );
   });
 });

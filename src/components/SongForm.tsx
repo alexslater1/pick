@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useSongOrder } from "../data/useSongOrder.ts";
 import { readSongForm, type NewSong } from "../lib/songForm.ts";
-import type { Tuning } from "../lib/songs.ts";
+import { TAGS, type Tuning } from "../lib/songs.ts";
 import type { Suggestion } from "../lib/suggest.ts";
 import "../styles/form.css";
 
@@ -139,6 +139,20 @@ export function SongForm(props: SongFormProps) {
         />
         Want to learn
       </label>
+      <fieldset>
+        <legend>Style</legend>
+        {TAGS.map(({ value, label }) => (
+          <label key={value} className="checkbox">
+            <input
+              type="checkbox"
+              name="tags"
+              value={value}
+              defaultChecked={song.tags.includes(value)}
+            />
+            {label}
+          </label>
+        ))}
+      </fieldset>
       {problem && <p role="alert">{problem}</p>}
       <button type="submit" disabled={busy}>
         {busy ? "Saving…" : "Save"}

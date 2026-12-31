@@ -1,4 +1,4 @@
-import type { Song, Stage } from "./songs.ts";
+import type { Song, Stage, Tag } from "./songs.ts";
 
 /** What the form can set. The cover is found separately. */
 export type NewSong = Omit<Song, "id" | "coverUrl">;
@@ -14,5 +14,6 @@ export function readSongForm(form: FormData): NewSong {
     link: text("link") || null,
     stage: text("stage") as Stage,
     wantToLearn: form.has("wantToLearn"),
+    tags: form.getAll("tags") as Tag[],
   };
 }

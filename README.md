@@ -9,13 +9,13 @@ The site is at [alexslater1.github.io/pick](https://alexslater1.github.io/pick/)
 ## Pick a song
 
 - The tabs show the songs I want to learn, the ones at each stage, or all of them. Starred songs are the ones I want to learn, and come first in every tab.
-- Choosing a tuning hides everything else, in every tab, until it's set back to **Any** or the app is closed.
+- Choosing a tuning hides everything else, in every tab, until it's set back to **Any** or the app is closed. Choosing a style, such as fingerpicking, works the same way, and the two can be used together.
 - Choosing a song opens its tutorial.
 - Album covers come from the [Cover Art Archive](https://coverartarchive.org/). A song without one, like these made-up ones, has a blank square.
 
 ## Add a song
 
-Once I'm logged in, **Add song** opens a form. Only the title is needed. If a song already has the link, the app shows that song instead, ready to edit, and different links to the same YouTube video count as one.
+Once I'm logged in, **Add song** opens a form. Only the title is needed. A song can have any of four style tags: strumming, barre chords, fingerpicking and riffs. If a song already has the link, the app shows that song instead, ready to edit, and different links to the same YouTube video count as one.
 
 ### From YouTube
 
