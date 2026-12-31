@@ -2,7 +2,15 @@
 
 The guitar songs I'm learning, sorted by tuning, so I can pick one to play with the guitar in hand and go straight to its tutorial.
 
-The site is at [alexslater1.github.io/pick](https://alexslater1.github.io/pick/). There are no songs in it so far.
+The site is at [alexslater1.github.io/pick](https://alexslater1.github.io/pick/). There are no songs in it so far, so this shows made-up ones:
+
+![A list of songs marked want to learn, each with its artist, tuning and capo](docs/song-list.png)
+
+## Pick a song
+
+- The tabs show the songs I want to learn, the ones at each stage, or all of them. Starred songs are the ones I want to learn, and come first in every tab.
+- Choosing a tuning hides everything else, in every tab, until it's set back to **Any** or the app is closed.
+- Choosing a song opens its tutorial.
 
 ## Add a tutorial from YouTube
 
@@ -22,6 +30,8 @@ npm install    # once
 npm run dev    # then open http://localhost:5173
 ```
 
+The site also needs a database to read from. Set up the local one below, then copy `.env.example` to `.env` and fill it in. `npx supabase status` shows the address (the API URL) and the publishable key.
+
 | Command | What it does |
 |---|---|
 | `npm test` | Runs the tests with Vitest |
@@ -32,7 +42,7 @@ npm run dev    # then open http://localhost:5173
 
 ### Local database
 
-Songs and tunings will be kept in a Postgres database on [Supabase](https://supabase.com/). The site doesn't read them yet, but you can run a copy with made-up songs. It needs [Docker](https://docs.docker.com/get-started/get-docker/).
+Songs and tunings are kept in a Postgres database on [Supabase](https://supabase.com/). You can run a copy with made-up songs. It needs [Docker](https://docs.docker.com/get-started/get-docker/).
 
 ```
 npx supabase start    # the first time downloads a few images

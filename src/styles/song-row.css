@@ -1,0 +1,61 @@
+.song-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.song-row:has(a):hover {
+  background: var(--wash);
+}
+
+.song-row h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.song-row h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Makes the whole row open the tutorial */
+.song-row h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.song-row p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.song-setup {
+  max-width: 130px;
+  text-align: right;
+}
+
+.song-row .song-setup p:first-child {
+  color: var(--ink);
+}
+
+@media (min-width: 520px) {
+  .song-setup {
+    max-width: 240px;
+  }
+}
+
+.mark {
+  width: 15px;
+  height: 15px;
+  margin-left: 6px;
+  fill: var(--accent-text);
+  vertical-align: -1px;
+}

@@ -1,0 +1,84 @@
+.tabs {
+  display: flex;
+  gap: 14px;
+  margin: 12px 0 16px;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs button {
+  flex: none;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.tabs button:hover {
+  color: var(--ink);
+}
+
+.tabs button[aria-pressed="true"] {
+  border-color: var(--accent-text);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+/* The outline would be cut off where the tabs scroll */
+.tabs button:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (min-width: 520px) {
+  .tabs {
+    gap: 24px;
+  }
+
+  .tabs button {
+    font-size: 15px;
+  }
+}
+
+.tuning-picker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  color: var(--ink-2);
+}
+
+/* 16px text, as anything smaller would make iPhones zoom in */
+.tuning-picker select {
+  flex: 1;
+  min-width: 0;
+  max-width: 360px;
+  height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.tuning-picker.chosen select {
+  border-color: var(--accent-text);
+}
+
+.song-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tuning-picker + .lede {
+  margin-top: 24px;
+}
