@@ -70,6 +70,7 @@ export function AddSong(props: AddSongProps) {
           stage: "not_started",
           wantToLearn: false,
           tags: [],
+          notes: null,
         }}
         tunings={tunings}
         videoTitle={videoTitle}

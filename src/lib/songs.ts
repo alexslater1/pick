@@ -35,6 +35,8 @@ export interface Song {
   stage: Stage;
   wantToLearn: boolean;
   tags: Tag[];
+  /** How to play it, such as the fingering. */
+  notes: string | null;
   coverUrl: string | null;
 }
 

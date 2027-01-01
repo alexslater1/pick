@@ -21,6 +21,7 @@ function song(id: number, fields: Partial<Song> = {}): Song {
     stage: "not_started",
     wantToLearn: false,
     tags: [],
+    notes: null,
     coverUrl: null,
     ...fields,
   };

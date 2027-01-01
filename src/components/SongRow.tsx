@@ -67,6 +67,12 @@ export function SongRow({ song, tuning, onChange }: SongRowProps) {
           </a>
         </div>
       )}
+      {song.notes && (
+        <details className="song-notes">
+          <summary aria-label={`Notes on ${song.title}`}>Notes</summary>
+          <pre>{song.notes}</pre>
+        </details>
+      )}
     </li>
   );
 }

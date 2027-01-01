@@ -27,7 +27,7 @@ export async function loadLibrary(): Promise<Library> {
     supabase
       .from("songs")
       .select(
-        "id, title, artist, tuningId:tuning_id, capo, link, stage, wantToLearn:want_to_learn, tags, coverUrl:cover_url",
+        "id, title, artist, tuningId:tuning_id, capo, link, stage, wantToLearn:want_to_learn, tags, notes, coverUrl:cover_url",
       )
       .order("created_at", { ascending: false })
       .order("id", { ascending: false })
@@ -163,5 +163,6 @@ function toRow(song: NewSong) {
     stage: song.stage,
     want_to_learn: song.wantToLearn,
     tags: song.tags,
+    notes: song.notes,
   };
 }

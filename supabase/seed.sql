@@ -21,3 +21,11 @@ from (values
 left join pick.tunings on tunings.name = song.tuning
 -- so running this twice doesn't add everything twice
 where not exists (select from pick.songs);
+
+update pick.songs set notes = 'Thumb keeps the bass going on the D string.
+Ring finger stays on fret 3 throughout.
+
+B|-----3-----3---|
+G|---2-----2-----|
+D|-0-----0-----0-|'
+where title = 'Lanterns' and notes is null;

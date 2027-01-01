@@ -65,6 +65,7 @@ const ADD = [
 const CHANGE = [
   "update pick.songs set title = 'Lanterns'",
   "update pick.songs set tags = '{riffs}'",
+  "update pick.songs set notes = 'Capo off for the outro'",
   "update pick.tunings set notes = 'E A E A C# E' where name = 'Open G'",
   "delete from pick.songs",
   "delete from pick.tunings where name = 'Open G'",

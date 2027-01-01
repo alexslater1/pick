@@ -16,6 +16,7 @@ const PAPER_BOATS: Song = {
   stage: "learning",
   wantToLearn: true,
   tags: ["riffs"],
+  notes: null,
   coverUrl: null,
 };
 const OPEN_A: Tuning = { id: 5, name: "Open A", notes: "E A E A C# E" };

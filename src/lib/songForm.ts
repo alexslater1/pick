@@ -15,5 +15,11 @@ export function readSongForm(form: FormData): NewSong {
     stage: text("stage") as Stage,
     wantToLearn: form.has("wantToLearn"),
     tags: form.getAll("tags") as Tag[],
+    notes: withoutBlankEnds(String(form.get("notes") ?? "")) || null,
   };
+}
+
+/** Keeps the first line's indent, as chords or tab may be lined up with it. */
+function withoutBlankEnds(text: string): string {
+  return text.trimEnd().replace(/^\s*\n/, "");
 }

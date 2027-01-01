@@ -20,6 +20,7 @@ describe("readSongForm", () => {
           capo: "3",
           stage: "learning",
           wantToLearn: "on",
+          notes: "Thumb on the low E",
         },
         ["barre_chords", "riffs"],
       ),
@@ -32,7 +33,14 @@ describe("readSongForm", () => {
       stage: "learning",
       wantToLearn: true,
       tags: ["barre_chords", "riffs"],
+      notes: "Thumb on the low E",
     });
+  });
+
+  it("keeps notes lined up, without blank lines around them", () => {
+    const chords = "   C      G\nx32010 320003\n\n  Then let ring";
+    expect(read({ notes: `\n  \n${chords} \n\n` }).notes).toBe(chords);
+    expect(read({ notes: " \n \n" }).notes).toBeNull();
   });
 
   it("reads a song with only a title", () => {
@@ -54,6 +62,7 @@ describe("readSongForm", () => {
       stage: "not_started",
       wantToLearn: false,
       tags: [],
+      notes: null,
     });
   });
 });

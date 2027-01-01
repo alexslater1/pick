@@ -4,7 +4,7 @@ The guitar songs I'm learning, sorted by tuning, so I can pick one to play with 
 
 The site is at [alexslater1.github.io/pick](https://alexslater1.github.io/pick/). There are no songs in it so far, so this shows made-up ones:
 
-![A list of songs marked want to learn, each with a blank square for its cover, its artist, tuning and capo](docs/song-list.png)
+![A list of songs marked want to learn, each with a blank square for its cover, its artist, tuning and capo. One has its notes open, with a few lines of tab](docs/song-list.png)
 
 ## Pick a song
 
@@ -12,11 +12,14 @@ The site is at [alexslater1.github.io/pick](https://alexslater1.github.io/pick/)
 - Choosing a tuning hides everything else, in every tab, until it's set back to **Any** or the app is closed. Choosing a style, such as fingerpicking, works the same way, and the two can be used together.
 - **Search** finds part of a title or artist in the current tab, whatever the capitals, accents or punctuation. It works alongside the tuning and style.
 - Choosing a song opens its tutorial.
+- **Notes**, under a song that has some, opens what I've written about playing it, such as the fingering.
 - Album covers come from the [Cover Art Archive](https://coverartarchive.org/). A song without one, like these made-up ones, has a blank square.
 
 ## Add a song
 
 Once I'm logged in, **Add song** opens a form. Only the title is needed. A song can have any of four style tags: strumming, barre chords, fingerpicking and riffs. If a song already has the link, the app shows that song instead, ready to edit, and different links to the same YouTube video count as one.
+
+**Notes** is for fingering, strumming patterns or a bit of tab. Spaces and line breaks are kept, so tab stays lined up. Anyone can read them.
 
 If a tuning isn't in the menu, **Add a tuning** asks for its name and its six notes, low to high. It's then chosen for the song, and is there to pick from everywhere else.
 

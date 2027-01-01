@@ -24,6 +24,19 @@
   font-size: 16px;
 }
 
+/* Fixed width, so tab lines up as it does in the list */
+.form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: monospace;
+  font-size: 16px;
+  resize: vertical;
+}
+
 .form [role="alert"],
 .delete-song [role="alert"] {
   margin: 0;

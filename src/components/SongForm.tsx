@@ -200,6 +200,15 @@ export function SongForm(props: SongFormProps) {
           </label>
         ))}
       </fieldset>
+      <label>
+        Notes
+        <textarea
+          name="notes"
+          rows={6}
+          defaultValue={song.notes ?? ""}
+          placeholder="Fingering, strumming pattern, tab"
+        />
+      </label>
       {problem && <p role="alert">{problem}</p>}
       <button type="submit" disabled={busy}>
         {busy ? "Saving…" : "Save"}

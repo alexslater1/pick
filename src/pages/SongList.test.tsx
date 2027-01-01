@@ -15,6 +15,7 @@ const PAPER_BOATS: Song = {
   stage: "learning",
   wantToLearn: true,
   tags: ["strumming"],
+  notes: null,
   coverUrl: null,
 };
 
@@ -47,6 +48,12 @@ describe("SongList", () => {
       "https://coverartarchive.org/release-group/made-up-album/front-250";
     expect(html([{ ...PAPER_BOATS, coverUrl }])).toContain(`src="${coverUrl}"`);
     expect(html([PAPER_BOATS])).not.toContain("<img");
+  });
+
+  it("shows a song's notes to visitors, only when it has some", () => {
+    const notes = "   C\nx32010";
+    expect(html([{ ...PAPER_BOATS, notes }])).toContain(`<pre>${notes}</pre>`);
+    expect(html([PAPER_BOATS])).not.toContain("Notes");
   });
 
   it("shows a song that only has a title", () => {
