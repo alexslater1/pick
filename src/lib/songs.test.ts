@@ -19,7 +19,7 @@ function song(id: number, fields: Partial<Song> = {}): Song {
     capo: null,
     link: null,
     stage: "not_started",
-    wantToLearn: false,
+    starred: false,
     tags: [],
     notes: null,
     coverUrl: null,
@@ -30,9 +30,9 @@ function song(id: number, fields: Partial<Song> = {}): Song {
 const SONGS = [
   song(6),
   song(5, { stage: "learning", tuningId: DROP_D, tags: ["riffs"] }),
-  song(4, { stage: "can_play", tuningId: DROP_D, wantToLearn: true }),
-  song(3, { stage: "learning", tuningId: STANDARD, wantToLearn: true }),
-  song(2, { stage: "learning", tuningId: DROP_D, capo: 3, wantToLearn: true }),
+  song(4, { stage: "can_play", tuningId: DROP_D, starred: true }),
+  song(3, { stage: "learning", tuningId: STANDARD, starred: true }),
+  song(2, { stage: "learning", tuningId: DROP_D, capo: 3, starred: true }),
   song(1, {
     stage: "can_play",
     tuningId: STANDARD,
@@ -51,11 +51,11 @@ function ids(
 }
 
 describe("songsToShow", () => {
-  it("shows marked songs in want to learn, whatever their stage", () => {
-    expect(ids("want_to_learn")).toEqual([4, 3, 2]);
+  it("shows starred songs in their own tab, whatever their stage", () => {
+    expect(ids("starred")).toEqual([4, 3, 2]);
   });
 
-  it("puts marked songs first in a stage, then keeps the order", () => {
+  it("puts starred songs first in a stage, then keeps the order", () => {
     expect(ids("learning")).toEqual([3, 2, 5]);
     expect(ids("can_play")).toEqual([4, 1]);
     expect(ids("not_started")).toEqual([6]);
@@ -87,7 +87,7 @@ describe("songsToShow", () => {
 describe("searching", () => {
   const NAMED = [
     song(5, { title: "Don't Wait Up", artist: "Björn Åkerby" }),
-    song(4, { title: "Half-Moon", artist: "Mara Quill", wantToLearn: true }),
+    song(4, { title: "Half-Moon", artist: "Mara Quill", starred: true }),
     song(3, { title: "Lanterns", artist: "B/SD", tuningId: DROP_D }),
     song(2, { title: "Lantern Street", stage: "learning" }),
     song(1, { title: "雨の歌" }),
@@ -147,9 +147,9 @@ describe("searching", () => {
 describe("withChanges", () => {
   it("changes only the field and song it's given", () => {
     const changed = withChanges(SONGS, [
-      { songId: 5, change: { wantToLearn: true } },
+      { songId: 5, change: { starred: true } },
     ]);
-    expect(changed[1]).toEqual({ ...SONGS[1], wantToLearn: true });
+    expect(changed[1]).toEqual({ ...SONGS[1], starred: true });
     expect(changed.filter((song, i) => song !== SONGS[i])).toHaveLength(1);
   });
 
@@ -158,11 +158,11 @@ describe("withChanges", () => {
       [song(1)],
       [
         { songId: 1, change: { stage: "learning" } },
-        { songId: 1, change: { wantToLearn: true } },
+        { songId: 1, change: { starred: true } },
         { songId: 1, change: { stage: "can_play" } },
       ],
     );
-    expect(changed).toEqual(song(1, { stage: "can_play", wantToLearn: true }));
+    expect(changed).toEqual(song(1, { stage: "can_play", starred: true }));
   });
 
   it("ignores a change to a song that's gone", () => {

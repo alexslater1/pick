@@ -59,7 +59,7 @@ function Songs({ person, owner, loggedIn }: SongsProps) {
     useLibrary(person.id);
   // Kept here so they're still set after visiting another screen
   const [filters, setFilters] = useState<Filters>({
-    tab: "want_to_learn",
+    tab: "all",
     tuningId: null,
     tag: null,
     search: "",
@@ -71,8 +71,7 @@ function Songs({ person, owner, loggedIn }: SongsProps) {
   }, [loggedIn, route.screen]);
 
   function showSaved(id: number, song: NewSong) {
-    const tab = song.wantToLearn ? "want_to_learn" : song.stage;
-    setFilters((filters) => ({ ...filters, tab }));
+    setFilters((filters) => ({ ...filters, tab: "all" }));
     backToList();
     addCover(id, song);
   }

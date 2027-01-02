@@ -68,7 +68,7 @@ export function AddSong(props: AddSongProps) {
           capo: null,
           link: sharedLink,
           stage: "not_started",
-          wantToLearn: false,
+          starred: false,
           tags: [],
           notes: null,
         }}

@@ -1,0 +1,148 @@
+.form .tab-editor {
+  display: block;
+  min-width: 0; /* or the grid would stretch it instead of scrolling */
+  padding: 8px 12px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.form .tab-editor legend {
+  margin-left: -4px;
+  padding: 0 4px;
+}
+
+.tab-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  max-width: 334px;
+}
+
+.form .tab-head button {
+  padding: 0 12px;
+}
+
+.tab-grid {
+  position: relative;
+  display: flex;
+  margin: 12px 0;
+  overflow-x: auto;
+  scroll-padding-left: 32px;
+}
+
+.tab-strings {
+  position: sticky;
+  z-index: 1;
+  left: 0;
+  flex: none;
+  width: 28px;
+  border-right: 2px solid var(--ink-2);
+  background: var(--page);
+  color: var(--ink-2);
+  font-family: monospace;
+}
+
+.tab-strings span {
+  display: flex;
+  align-items: center;
+  height: 36px;
+}
+
+.tab-beat {
+  flex: none;
+  width: 36px;
+}
+
+.tab-bar-line {
+  flex: none;
+  width: 2px;
+  margin: 18px 0;
+  background: var(--ink-2);
+}
+
+.tab-hint {
+  margin: 12px 0 0;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+/* The line across the middle is the string */
+.form .tab-beat button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(var(--ink-2), var(--ink-2)) center / 100% 1px
+    no-repeat;
+  color: var(--ink);
+  font-family: monospace;
+}
+
+.tab-beat span {
+  display: grid;
+  place-items: center;
+  min-width: 2px;
+  height: 24px;
+  padding: 0 3px;
+  border-radius: 6px;
+}
+
+.tab-beat span:not(:empty) {
+  background: var(--page);
+}
+
+.form .tab-beat [aria-pressed="true"] span {
+  min-width: 28px;
+  outline: 2px solid var(--accent-text);
+  background: var(--page);
+  color: var(--accent-text);
+}
+
+/* Filled in, as an outline would be a second ring around the chosen place */
+.form .tab-beat button:focus-visible {
+  outline: none;
+}
+
+.form .tab-beat button:focus-visible span {
+  background: var(--accent-text);
+  color: var(--page);
+}
+
+.tab-keys,
+.tab-steps {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  max-width: 334px;
+  margin-top: 8px;
+}
+
+.tab-steps {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.form .tab-keys button,
+.form .tab-steps button {
+  padding: 0;
+}
+
+.form .tab-keys .quiet,
+.form .tab-steps button {
+  font-size: 14px;
+}
+
+.form .tab-keys [aria-pressed="true"],
+.form .tab-steps [aria-pressed="true"] {
+  border-color: var(--accent-text);
+  background: var(--wash);
+}
+
+/* Wider than the rest of the form, as far as the page goes */
+@media (min-width: 520px) {
+  .form .tab-editor {
+    width: min(100vw - 32px, 688px);
+  }
+}

@@ -12,11 +12,11 @@ import {
 import "../styles/song-list.css";
 
 const TABS: { value: Tab; label: string }[] = [
-  { value: "want_to_learn", label: "Want to learn" },
+  { value: "all", label: "All" },
+  { value: "starred", label: "Starred" },
   { value: "learning", label: "Learning" },
   { value: "can_play", label: "Can play" },
   { value: "not_started", label: "Not started" },
-  { value: "all", label: "All" },
 ];
 
 interface SongListProps extends Library {

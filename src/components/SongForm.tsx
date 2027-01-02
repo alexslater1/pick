@@ -4,6 +4,8 @@ import { readSongForm, type NewSong } from "../lib/songForm.ts";
 import { STAGES, TAGS, type Tuning } from "../lib/songs.ts";
 import type { Suggestion } from "../lib/suggest.ts";
 import { AddTuning } from "./AddTuning.tsx";
+import { NotesFields } from "./NotesFields.tsx";
+import { Star } from "./Star.tsx";
 import "../styles/form.css";
 
 const CAPO_FRETS = Array.from({ length: 12 }, (_, i) => i + 1);
@@ -25,7 +27,7 @@ interface SongFormProps {
 export function SongForm(props: SongFormProps) {
   const { song, videoTitle, suggestion } = props;
   const { onLinkChange, onTuningAdded, onSave } = props;
-  // Null until typed in or swapped, so a suggestion never replaces a change
+  // Null until typed in, so a suggestion never replaces a change
   const [changedTitle, setTitle] = useState<string | null>(null);
   const [changedArtist, setArtist] = useState<string | null>(null);
   const suggested = useSongOrder(
@@ -45,11 +47,6 @@ export function SongForm(props: SongFormProps) {
   const tuningMenu = useRef<HTMLSelectElement>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-
-  function swap() {
-    setTitle(artist);
-    setArtist(title);
-  }
 
   function chooseAdded(tuning: Tuning) {
     setAdded((added) => [...added, tuning]);
@@ -113,14 +110,6 @@ export function SongForm(props: SongFormProps) {
           required
         />
       </label>
-      <button
-        type="button"
-        className="quiet"
-        disabled={!title && !artist}
-        onClick={swap}
-      >
-        Swap title and artist
-      </button>
       <label>
         Artist
         <input
@@ -182,13 +171,10 @@ export function SongForm(props: SongFormProps) {
           ))}
         </select>
       </label>
-      <label className="checkbox">
-        <input
-          type="checkbox"
-          name="wantToLearn"
-          defaultChecked={song.wantToLearn}
-        />
-        Want to learn
+      <label className="checkbox star-choice">
+        <input type="checkbox" name="starred" defaultChecked={song.starred} />
+        <Star />
+        Star it, to keep it at the top
       </label>
       <fieldset>
         <legend>Style</legend>
@@ -204,15 +190,10 @@ export function SongForm(props: SongFormProps) {
           </label>
         ))}
       </fieldset>
-      <label>
-        Notes
-        <textarea
-          name="notes"
-          rows={6}
-          defaultValue={song.notes ?? ""}
-          placeholder="Fingering, strumming pattern, tab"
-        />
-      </label>
+      <NotesFields
+        notes={song.notes}
+        tuning={tunings.find(({ id }) => id === tuningId)}
+      />
       {problem && <p role="alert">{problem}</p>}
       <button type="submit" disabled={busy}>
         {busy ? "Saving…" : "Save"}

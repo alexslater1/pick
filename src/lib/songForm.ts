@@ -13,7 +13,7 @@ export function readSongForm(form: FormData): NewSong {
     capo: Number(text("capo")) || null,
     link: text("link") || null,
     stage: text("stage") as Stage,
-    wantToLearn: form.has("wantToLearn"),
+    starred: form.has("starred"),
     tags: form.getAll("tags") as Tag[],
     notes: withoutBlankEnds(String(form.get("notes") ?? "")) || null,
   };

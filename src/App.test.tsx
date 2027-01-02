@@ -15,7 +15,7 @@ const PAPER_BOATS: Song = {
   capo: null,
   link: "https://www.youtube.com/watch?v=abc123DEF45",
   stage: "learning",
-  wantToLearn: true,
+  starred: true,
   tags: ["riffs"],
   notes: null,
   coverUrl: null,
@@ -27,7 +27,7 @@ const LANTERNS: Song = {
   tuningId: 5,
   title: "Lanterns",
   link: null,
-  wantToLearn: false,
+  starred: false,
 };
 const GRAVEL: Song = {
   ...LANTERNS,
@@ -83,17 +83,17 @@ function shared(link: string) {
 const NEW_LINK = "https://youtu.be/gra123VEL45";
 
 describe("App", () => {
-  it("opens on want to learn", () => {
+  it("opens on every song", () => {
     const page = html(false);
     expect(page).toContain("Paper Boats");
-    expect(page).not.toContain("Lanterns");
+    expect(page).toContain("Lanterns");
   });
 
   it.each([
     "Add song",
     "Edit Paper Boats",
     "Stage of Paper Boats",
-    "Want to learn Paper Boats",
+    "Star Paper Boats",
     "Export all songs and tunings",
   ])("only offers %j to the owner", (control) => {
     expect(html(true)).toContain(control);
@@ -126,7 +126,7 @@ describe("App", () => {
     expect(page).toContain('value="Paper Boats"');
     expect(page).toContain('value="The Tin Harbour"');
     expect(page).toMatch(/<option value="learning" selected/);
-    expect(page).toMatch(/<input[^>]* name="wantToLearn"[^>]* checked/);
+    expect(page).toMatch(/<input[^>]* name="starred"[^>]* checked/);
     expect(page).toMatch(/<input[^>]* name="tags" checked="" value="riffs"/);
     expect(page.match(/name="tags" checked/g)).toHaveLength(1);
     expect(page).toContain("Delete song");

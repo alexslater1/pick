@@ -1,5 +1,6 @@
 .form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* tab can be wider than the rest */
   gap: 16px;
   max-width: 360px;
 }
@@ -76,6 +77,36 @@
   height: 20px;
   margin: 0;
   accent-color: var(--accent-text);
+}
+
+/* The star stands in for the checkbox, which is still there to focus */
+.form .star-choice {
+  position: relative;
+  cursor: pointer;
+}
+
+.form .star-choice input {
+  position: absolute;
+  opacity: 0;
+}
+
+.star-choice .star {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  overflow: visible;
+  stroke: var(--accent-text);
+}
+
+.star-choice input:not(:checked) + .star {
+  fill: none;
+  stroke: var(--ink-2);
+}
+
+.star-choice input:focus-visible + .star {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
 .form fieldset {

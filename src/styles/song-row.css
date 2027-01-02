@@ -114,6 +114,24 @@
   overflow-wrap: anywhere;
 }
 
+/* Scrolls sideways, as wrapping would break up the strings */
+.song-notes .tab {
+  overflow-x: auto;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.song-notes h3 {
+  margin: 12px 0 4px;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.song-notes pre + div pre:first-child {
+  margin-top: 8px;
+}
+
 .star {
   width: 15px;
   height: 15px;

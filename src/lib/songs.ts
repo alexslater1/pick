@@ -33,22 +33,23 @@ export interface Song {
   capo: number | null;
   link: string | null;
   stage: Stage;
-  wantToLearn: boolean;
+  /** Starred songs come first in the list. */
+  starred: boolean;
   tags: Tag[];
-  /** How to play it, such as the fingering. */
+  /** How to play it, such as the fingering, then any tab. */
   notes: string | null;
   coverUrl: string | null;
 }
 
 /** What can be changed from the list, without the form. */
-export type QuickChange = Partial<Pick<Song, "stage" | "wantToLearn">>;
+export type QuickChange = Partial<Pick<Song, "stage" | "starred">>;
 
 export interface UnsavedChange {
   songId: number;
   change: QuickChange;
 }
 
-export type Tab = "want_to_learn" | Stage | "all";
+export type Tab = "all" | "starred" | Stage;
 
 /** What the list is narrowed down to. Null or an empty search means any. */
 export interface Filters {
@@ -59,8 +60,8 @@ export interface Filters {
 }
 
 /**
- * The songs that fit every filter, with the ones marked want to learn first
- * and otherwise in the order given. Choosing a tuning hides songs without one.
+ * The songs that fit every filter, with the starred ones first and otherwise in
+ * the order given. Choosing a tuning hides songs without one.
  */
 export function songsToShow(
   songs: Song[],
@@ -71,12 +72,12 @@ export function songsToShow(
     .filter((song) => tuningId === null || song.tuningId === tuningId)
     .filter((song) => tag === null || song.tags.includes(tag))
     .filter((song) => matches(song, search))
-    .sort((a, b) => Number(b.wantToLearn) - Number(a.wantToLearn));
+    .sort((a, b) => Number(b.starred) - Number(a.starred));
 }
 
 function inTab(song: Song, tab: Tab): boolean {
   if (tab === "all") return true;
-  if (tab === "want_to_learn") return song.wantToLearn;
+  if (tab === "starred") return song.starred;
   return song.stage === tab;
 }
 

@@ -27,8 +27,9 @@ export async function loadLibrary(userId: string): Promise<Library> {
   const [songs, tunings] = await Promise.all([
     supabase
       .from("songs")
+      // want_to_learn is from before it was just a star
       .select(
-        "id, title, artist, tuningId:tuning_id, capo, link, stage, wantToLearn:want_to_learn, tags, notes, coverUrl:cover_url",
+        "id, title, artist, tuningId:tuning_id, capo, link, stage, starred:want_to_learn, tags, notes, coverUrl:cover_url",
       )
       .eq("user_id", userId)
       .order("created_at", { ascending: false })
@@ -117,12 +118,12 @@ export async function updateSong(
  */
 export async function saveQuickChange(
   { id, title }: Song,
-  { stage, wantToLearn }: QuickChange,
+  { stage, starred }: QuickChange,
 ): Promise<string | null> {
   const { data, error } = await supabase
     .from("songs")
     // Whichever is undefined is left out of the request
-    .update({ stage, want_to_learn: wantToLearn })
+    .update({ stage, want_to_learn: starred })
     .eq("id", id)
     .select("id")
     .abortSignal(AbortSignal.timeout(LONGEST_QUICK_SAVE_MS));
@@ -170,7 +171,7 @@ function toRow(song: NewSong) {
     capo: song.capo,
     link: song.link,
     stage: song.stage,
-    want_to_learn: song.wantToLearn,
+    want_to_learn: song.starred,
     tags: song.tags,
     notes: song.notes,
   };

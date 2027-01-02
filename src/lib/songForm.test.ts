@@ -19,7 +19,7 @@ describe("readSongForm", () => {
           tuning: "2",
           capo: "3",
           stage: "learning",
-          wantToLearn: "on",
+          starred: "on",
           notes: "Thumb on the low E",
         },
         ["barre_chords", "riffs"],
@@ -31,7 +31,7 @@ describe("readSongForm", () => {
       tuningId: 2,
       capo: 3,
       stage: "learning",
-      wantToLearn: true,
+      starred: true,
       tags: ["barre_chords", "riffs"],
       notes: "Thumb on the low E",
     });
@@ -60,7 +60,7 @@ describe("readSongForm", () => {
       tuningId: null,
       capo: null,
       stage: "not_started",
-      wantToLearn: false,
+      starred: false,
       tags: [],
       notes: null,
     });

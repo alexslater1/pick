@@ -7,7 +7,9 @@ import {
   type Stage,
   type Tuning,
 } from "../lib/songs.ts";
+import { splitNotes, stringNames, writeSteps } from "../lib/tab.ts";
 import { Cover } from "./Cover.tsx";
+import { Star } from "./Star.tsx";
 import "../styles/song-row.css";
 
 interface SongRowProps {
@@ -32,7 +34,7 @@ export function SongRow({ song, tuning, onChange }: SongRowProps) {
           ) : (
             song.title
           )}
-          {song.wantToLearn && !onChange && <Star label="Want to learn" />}
+          {song.starred && !onChange && <Star label="Starred" />}
         </h2>
         {song.artist && <p>{song.artist}</p>}
       </div>
@@ -55,10 +57,10 @@ export function SongRow({ song, tuning, onChange }: SongRowProps) {
           </select>
           <button
             type="button"
-            aria-label={`Want to learn ${song.title}`}
-            aria-pressed={song.wantToLearn}
-            title="Want to learn"
-            onClick={() => onChange({ wantToLearn: !song.wantToLearn })}
+            aria-label={`Star ${song.title}`}
+            aria-pressed={song.starred}
+            title="Star, to keep it at the top"
+            onClick={() => onChange({ starred: !song.starred })}
           >
             <Star />
           </button>
@@ -67,27 +69,28 @@ export function SongRow({ song, tuning, onChange }: SongRowProps) {
           </a>
         </div>
       )}
-      {song.notes && (
-        <details className="song-notes">
-          <summary aria-label={`Notes on ${song.title}`}>Notes</summary>
-          <pre>{song.notes}</pre>
-        </details>
-      )}
+      {song.notes && <SongNotes song={song} tuning={tuning} />}
     </li>
   );
 }
 
-/** Hidden from screen readers unless it has a label. */
-function Star({ label }: { label?: string }) {
+/** A song's typed notes, then its tabs, closed until asked for. */
+function SongNotes({ song, tuning }: { song: Song; tuning?: Tuning }) {
+  const strings = stringNames(tuning);
+  const { text, tabs } = splitNotes(song.notes ?? "", strings);
+  let label = "Notes";
+  if (tabs.length > 0) label = text ? "Notes and tab" : "Tab";
+
   return (
-    <svg
-      className="star"
-      viewBox="0 0 16 16"
-      role={label && "img"}
-      aria-hidden={!label}
-    >
-      {label && <title>{label}</title>}
-      <path d="m8 1.5 2 4.2 4.6.6-3.4 3.2.9 4.6L8 11.8l-4.1 2.3.9-4.6L1.4 6.3 6 5.7Z" />
-    </svg>
+    <details className="song-notes">
+      <summary aria-label={`${label} for ${song.title}`}>{label}</summary>
+      {text && <pre>{text}</pre>}
+      {tabs.map(({ name, steps }, i) => (
+        <div key={i}>
+          {name && <h3>{name}</h3>}
+          <pre className="tab">{writeSteps(steps, strings)}</pre>
+        </div>
+      ))}
+    </details>
   );
 }

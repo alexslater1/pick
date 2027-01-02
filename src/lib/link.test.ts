@@ -13,7 +13,7 @@ function song(id: number, link: string | null): Song {
     capo: null,
     link,
     stage: "not_started",
-    wantToLearn: false,
+    starred: false,
     tags: [],
     notes: null,
     coverUrl: null,

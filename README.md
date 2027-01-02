@@ -4,22 +4,26 @@ The guitar songs I'm learning, sorted by tuning, so I can pick one to play with 
 
 The site is at [alexslater1.github.io/pick](https://alexslater1.github.io/pick/). There are no songs in it so far, so this shows made-up ones:
 
-![A list of songs marked want to learn, each with a blank square for its cover, its artist, tuning and capo. One has its notes open, with a few lines of tab](docs/song-list.png)
+![A list of songs with the starred ones first, each with a blank square for its cover, its artist, tuning and capo. One has its notes and tab open](docs/song-list.png)
 
 ## Pick a song
 
-- The tabs show the songs I want to learn, the ones at each stage, or all of them. Starred songs are the ones I want to learn, and come first in every tab.
+- The tabs show all the songs, the starred ones, or the ones at each stage. Starred songs come first in every tab.
 - Choosing a tuning hides everything else, in every tab, until it's set back to **Any** or the app is closed. Choosing a style, such as fingerpicking, works the same way, and the two can be used together.
 - **Search** finds part of a title or artist in the current tab, whatever the capitals, accents or punctuation. It works alongside the tuning and style.
 - Choosing a song opens its tutorial.
-- **Notes**, under a song that has some, opens what I've written about playing it, such as the fingering.
+- **Notes and tab**, under a song that has some, opens what I've written about playing it, such as the fingering. Long tab scrolls sideways.
 - Album covers come from the [Cover Art Archive](https://coverartarchive.org/). A song without one, like these made-up ones, has a blank square.
 
 ## Add a song
 
 Once I'm logged in, **Add song** opens a form. Only the title is needed. A song can have any of four style tags: strumming, barre chords, fingerpicking and riffs. If a song already has the link, the app shows that song instead, ready to edit, and different links to the same YouTube video count as one.
 
-**Notes** is for fingering, strumming patterns or a bit of tab. Spaces and line breaks are kept, so tab stays lined up. Anyone can read them.
+**Notes** is for fingering and strumming patterns. Spaces and line breaks are kept. Anyone can read them.
+
+**Add tab** opens six strings to fill in, named after the song's tuning. Choosing a place on a string and then a fret puts it there and moves on to the next step. With a keyboard, I type the fret and move with the arrows. There are buttons for hammer-ons, pull-offs, slides, bends, muted strings and bar lines, and a song can have several tabs, each with a name such as "Intro".
+
+Tab is saved as ordinary text at the end of the notes. Tab pasted into **Notes** from somewhere else is kept as it is, and stays there to edit as text.
 
 If a tuning isn't in the menu, **Add a tuning** asks for its name and its six notes, low to high. It's then chosen for the song, and is there to pick from everywhere else.
 
@@ -34,7 +38,7 @@ The form opens with the link filled in, and the song and artist suggested from t
 
 Pasting a YouTube link into the form suggests them too. Titles vary a lot, so the suggestions need checking. The artist is left empty when the title doesn't seem to name one, and anything I've typed is never replaced.
 
-When a title gives two names, the app asks [MusicBrainz](https://musicbrainz.org/), a public music catalogue, which one is the artist. The answer can take a few seconds, as it's often busy, but the song can be saved without waiting. **Swap title and artist** is for any that still come out the wrong way round.
+When a title gives two names, the app asks [MusicBrainz](https://musicbrainz.org/), a public music catalogue, which one is the artist. The answer can take a few seconds, as it's often busy, but the song can be saved without waiting.
 
 ### Album covers
 
@@ -42,7 +46,7 @@ Once a song with an artist is saved, the app asks MusicBrainz for the artist's e
 
 ## Change a song
 
-Once I'm logged in, each song in the list has a menu for its stage and a star for want to learn. Both save straight away. If one can't be saved, the song goes back to how it was and a message says so.
+Once I'm logged in, each song in the list has a menu for its stage and a star to keep it at the top. Both save straight away. If one can't be saved, the song goes back to how it was and a message says so.
 
 **Edit**, beside them, opens the same form with everything filled in. Changing the title or artist looks for a new cover. **Delete song** is at the bottom, and asks first.
 

@@ -13,7 +13,7 @@ const PAPER_BOATS: Song = {
   capo: 2,
   link: "https://youtu.be/abc123DEF45",
   stage: "learning",
-  wantToLearn: true,
+  starred: true,
   tags: ["strumming"],
   notes: null,
   coverUrl: null,
@@ -25,7 +25,7 @@ function html(songs: Song[], filters: Partial<Filters> = {}) {
       songs={songs}
       tunings={TUNINGS}
       filters={{
-        tab: "want_to_learn",
+        tab: "starred",
         tuningId: null,
         tag: null,
         search: "",
@@ -54,6 +54,19 @@ describe("SongList", () => {
     const notes = "   C\nx32010";
     expect(html([{ ...PAPER_BOATS, notes }])).toContain(`<pre>${notes}</pre>`);
     expect(html([PAPER_BOATS])).not.toContain("Notes");
+  });
+
+  it("shows tab apart from the notes, under its name", () => {
+    const tab = `e|---|
+B|-1-|
+G|-0-|
+D|-2-|
+A|-3-|
+E|---|`;
+    const notes = `Let it ring\n\nIntro\n${tab}`;
+    const page = html([{ ...PAPER_BOATS, notes }]);
+    expect(page).toContain("<pre>Let it ring</pre>");
+    expect(page).toContain(`<h3>Intro</h3><pre class="tab">${tab}</pre>`);
   });
 
   it("shows a song that only has a title", () => {
