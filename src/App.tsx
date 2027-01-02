@@ -6,7 +6,8 @@ import { TopBar } from "./components/TopBar.tsx";
 import { useHash } from "./components/useHash.ts";
 import { findCover } from "./data/covers.ts";
 import { useLibrary } from "./data/useLibrary.ts";
-import { useOwner } from "./data/useOwner.ts";
+import { usePerson } from "./data/usePerson.ts";
+import type { Person } from "./lib/person.ts";
 import { parseRoute } from "./lib/route.ts";
 import type { NewSong } from "./lib/songForm.ts";
 import type { Filters } from "./lib/songs.ts";
@@ -16,10 +17,46 @@ import { Login } from "./pages/Login.tsx";
 import { SongList } from "./pages/SongList.tsx";
 
 export default function App() {
+  const { person, owner, loggedIn, failed, retry } = usePerson();
+
+  function content() {
+    if (person) {
+      return (
+        <Songs
+          key={person.id}
+          person={person}
+          owner={owner}
+          loggedIn={loggedIn}
+        />
+      );
+    }
+    if (failed) return <LoadError stale={false} onRetry={retry} />;
+    if (person === null) {
+      return <p className="lede">Nobody here has that username.</p>;
+    }
+    return <p className="lede">Loading…</p>;
+  }
+
+  return (
+    <>
+      <TopBar person={person ?? null} owner={owner} loggedIn={loggedIn} />
+      <main>{content()}</main>
+    </>
+  );
+}
+
+interface SongsProps {
+  person: Person;
+  /** Whether these are the songs of whoever is logged in. */
+  owner: boolean;
+  loggedIn: boolean;
+}
+
+/** One person's songs, and the screens for changing them. */
+function Songs({ person, owner, loggedIn }: SongsProps) {
   const route = parseRoute(useHash());
-  const owner = useOwner();
   const { library, failed, load, changeSong, saveProblem, dismissSaveProblem } =
-    useLibrary();
+    useLibrary(person.id);
   // Kept here so they're still set after visiting another screen
   const [filters, setFilters] = useState<Filters>({
     tab: "want_to_learn",
@@ -30,8 +67,8 @@ export default function App() {
 
   useEffect(() => {
     // Replaced, so the back button doesn't return to the login screen
-    if (owner && route.screen === "login") window.location.replace("#");
-  }, [owner, route.screen]);
+    if (loggedIn && route.screen === "login") window.location.replace("#");
+  }, [loggedIn, route.screen]);
 
   function showSaved(id: number, song: NewSong) {
     const tab = song.wantToLearn ? "want_to_learn" : song.stage;
@@ -53,13 +90,21 @@ export default function App() {
   }
 
   function screen() {
-    if (route.screen === "login" && !owner) {
-      return <Login reason="Only the owner of this list can change it." />;
+    if (route.screen === "login" && !loggedIn) {
+      return <Login reason="Then you can keep a list of your own." />;
+    }
+    if ((route.screen === "add" || route.screen === "edit") && !owner) {
+      if (loggedIn) {
+        return <p className="lede">You can only change your own songs.</p>;
+      }
+      // The address keeps the link, so it's still there after logging in
+      return (
+        <Login
+          reason={`Then you can ${route.screen === "add" ? "add" : "change"} the song.`}
+        />
+      );
     }
     if (route.screen === "add") {
-      if (owner === null) return <p className="lede">Loading…</p>;
-      // The address keeps the link, so it's still there after logging in
-      if (!owner) return <Login reason="Then you can add the song." />;
       if (library) {
         return (
           <AddSong
@@ -74,8 +119,6 @@ export default function App() {
       }
     }
     if (route.screen === "edit") {
-      if (owner === null) return <p className="lede">Loading…</p>;
-      if (!owner) return <Login reason="Then you can change the song." />;
       if (library) {
         return (
           <EditSong
@@ -108,7 +151,7 @@ export default function App() {
             onChange={owner ? changeSong : undefined}
           />
         )}
-        {library && owner && <ExportSongs />}
+        {library && owner && <ExportSongs userId={person.id} />}
         {!library && !failed && <p className="lede">Loading songs…</p>}
       </>
     );
@@ -116,8 +159,7 @@ export default function App() {
 
   return (
     <>
-      <TopBar owner={owner} />
-      <main>{screen()}</main>
+      {screen()}
       {saveProblem && (
         <SaveProblem message={saveProblem} onDismiss={dismissSaveProblem} />
       )}

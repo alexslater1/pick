@@ -147,7 +147,11 @@ export function SongForm(props: SongFormProps) {
         </select>
       </label>
       {addingTuning ? (
-        <AddTuning onAdded={chooseAdded} onCancel={closeAddTuning} />
+        <AddTuning
+          tunings={tunings}
+          onAdded={chooseAdded}
+          onCancel={closeAddTuning}
+        />
       ) : (
         <button
           type="button"

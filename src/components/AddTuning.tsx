@@ -1,15 +1,17 @@
 import { useState, type KeyboardEvent } from "react";
 import { addTuning } from "../data/songs.ts";
 import type { Tuning } from "../lib/songs.ts";
-import { readNotes } from "../lib/tunings.ts";
+import { hasTuning, readNotes } from "../lib/tunings.ts";
 
 interface AddTuningProps {
+  /** The tunings there are already. */
+  tunings: Tuning[];
   onAdded(tuning: Tuning): void;
   onCancel(): void;
 }
 
 /** The part of the song form that adds a tuning to choose from. */
-export function AddTuning({ onAdded, onCancel }: AddTuningProps) {
+export function AddTuning({ tunings, onAdded, onCancel }: AddTuningProps) {
   const [name, setName] = useState("");
   const [notes, setNotes] = useState("");
   const [problem, setProblem] = useState<string | null>(null);
@@ -20,6 +22,10 @@ export function AddTuning({ onAdded, onCancel }: AddTuningProps) {
     const tidyName = name.trim().replace(/\s+/g, " ");
     if (!tidyName) {
       setProblem("Give the tuning a name.");
+      return;
+    }
+    if (hasTuning(tunings, tidyName)) {
+      setProblem(`There's already a tuning called “${tidyName}”.`);
       return;
     }
     const tidyNotes = readNotes(notes);

@@ -2,7 +2,8 @@ import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import App from "./App.tsx";
 import { useHash } from "./components/useHash.ts";
-import { useOwner } from "./data/useOwner.ts";
+import { usePerson, type Viewing } from "./data/usePerson.ts";
+import type { Person } from "./lib/person.ts";
 import { addHash, editHash } from "./lib/route.ts";
 import type { Song, Tuning } from "./lib/songs.ts";
 
@@ -37,7 +38,7 @@ const GRAVEL: Song = {
 
 // Making the real client needs an address and key
 vi.mock("./data/supabase.ts", () => ({ supabase: {} }));
-vi.mock("./data/useOwner.ts", () => ({ useOwner: vi.fn() }));
+vi.mock("./data/usePerson.ts", () => ({ usePerson: vi.fn() }));
 vi.mock("./components/useHash.ts", () => ({ useHash: vi.fn() }));
 vi.mock("./data/useLibrary.ts", () => ({
   useLibrary: () => ({
@@ -50,8 +51,27 @@ vi.mock("./data/useLibrary.ts", () => ({
   }),
 }));
 
+const ALEX: Person = { id: "1", username: "alex", name: "Alex Slater" };
+const NOBODY_LOGGED_IN = {
+  person: ALEX,
+  owner: false,
+  loggedIn: false,
+  failed: false,
+  retry: vi.fn(),
+};
+
+/** `owner` is whether Alex is logged in, or null until that's known. */
 function html(owner: boolean | null, hash = "") {
-  vi.mocked(useOwner).mockReturnValue(owner);
+  return htmlFor(
+    owner === null
+      ? { ...NOBODY_LOGGED_IN, person: undefined }
+      : { ...NOBODY_LOGGED_IN, owner, loggedIn: owner },
+    hash,
+  );
+}
+
+function htmlFor(viewing: Viewing, hash = "") {
+  vi.mocked(usePerson).mockReturnValue(viewing);
   vi.mocked(useHash).mockReturnValue(hash);
   return renderToString(<App />);
 }
@@ -141,5 +161,24 @@ describe("App", () => {
 
   it("doesn't ask before it knows who's logged in", () => {
     expect(html(null, shared(NEW_LINK))).not.toContain('type="password"');
+  });
+
+  it("tells a visitor whose songs they're looking at", () => {
+    expect(html(false)).toContain("Alex Slater<!-- --> (read-only)");
+    expect(html(true)).not.toContain("(read-only)");
+  });
+
+  it("shows someone else's songs as read-only after logging in", () => {
+    const viewing = { ...NOBODY_LOGGED_IN, loggedIn: true };
+    const page = htmlFor(viewing);
+    expect(page).toContain("(read-only)");
+    expect(page).toContain("My songs");
+    expect(page).not.toContain("Add song");
+    expect(htmlFor(viewing, editHash(1))).not.toContain("<form");
+  });
+
+  it("says when nobody has the username asked for", () => {
+    const page = htmlFor({ ...NOBODY_LOGGED_IN, person: null });
+    expect(page).toContain("Nobody here has that username.");
   });
 });

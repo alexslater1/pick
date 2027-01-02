@@ -1,4 +1,13 @@
+import type { Tuning } from "./songs.ts";
+
 const STRINGS = 6;
+
+/** Whether a name is used already. "Drop D" and "drop d" are the same. */
+export function hasTuning(tunings: Tuning[], name: string): boolean {
+  return tunings.some(
+    (tuning) => tuning.name.toLowerCase() === name.toLowerCase(),
+  );
+}
 
 /**
  * Tidies notes such as "d a d f♯ a d" into "D A D F# A D". Null unless

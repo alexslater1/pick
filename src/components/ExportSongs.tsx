@@ -4,7 +4,7 @@ import { exportName } from "../lib/export.ts";
 import "../styles/export-songs.css";
 
 /** Downloads a copy of everything, whatever the list is narrowed down to. */
-export function ExportSongs() {
+export function ExportSongs({ userId }: { userId: string }) {
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
 
@@ -12,7 +12,7 @@ export function ExportSongs() {
     setBusy(true);
     setFailed(false);
     try {
-      save(await exportLibrary());
+      save(await exportLibrary(userId));
     } catch (error) {
       console.error(error);
       setFailed(true);

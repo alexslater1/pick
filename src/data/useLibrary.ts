@@ -9,13 +9,15 @@ import {
 import { loadLibrary, saveQuickChange, type Library } from "./songs.ts";
 
 /**
- * The songs and tunings, or null until they've loaded. They load again when
+ * One person's songs and tunings, or null until they've loaded. They load again when
  * the app comes back into view, in case another device changed them.
+ *
+ * `userId` can't change while the component is on the page.
  *
  * A change from the list shows straight away, and goes back if it can't be
  * saved.
  */
-export function useLibrary() {
+export function useLibrary(userId: string) {
   const [library, setLibrary] = useState<Library | null>(null);
   const [failed, setFailed] = useState(false);
   const [unsaved, setUnsaved] = useState<UnsavedChange[]>([]);
@@ -24,7 +26,7 @@ export function useLibrary() {
 
   const [load] = useState(() =>
     keepLatest(
-      loadLibrary,
+      () => loadLibrary(userId),
       (loaded) => {
         setLibrary(loaded);
         setFailed(false);

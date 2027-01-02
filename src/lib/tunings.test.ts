@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { readNotes } from "./tunings.ts";
+import { hasTuning, readNotes } from "./tunings.ts";
+
+describe("hasTuning", () => {
+  it("ignores capitals", () => {
+    const tunings = [{ id: 1, name: "Drop D", notes: "D A D G B E" }];
+    expect(hasTuning(tunings, "drop d")).toBe(true);
+    expect(hasTuning(tunings, "Drop C")).toBe(false);
+  });
+});
 
 describe("readNotes", () => {
   it.each([

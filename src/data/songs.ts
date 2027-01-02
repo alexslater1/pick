@@ -22,13 +22,15 @@ export interface Library {
   tunings: Tuning[];
 }
 
-export async function loadLibrary(): Promise<Library> {
+/** One person's songs and tunings, and the tunings everyone has. */
+export async function loadLibrary(userId: string): Promise<Library> {
   const [songs, tunings] = await Promise.all([
     supabase
       .from("songs")
       .select(
         "id, title, artist, tuningId:tuning_id, capo, link, stage, wantToLearn:want_to_learn, tags, notes, coverUrl:cover_url",
       )
+      .eq("user_id", userId)
       .order("created_at", { ascending: false })
       .order("id", { ascending: false })
       .overrideTypes<Song[], { merge: false }>()
@@ -36,6 +38,7 @@ export async function loadLibrary(): Promise<Library> {
     supabase
       .from("tunings")
       .select("id, name, notes")
+      .or(ownOrShared(userId))
       .order("id")
       .overrideTypes<Tuning[], { merge: false }>()
       .throwOnError(),
@@ -43,20 +46,26 @@ export async function loadLibrary(): Promise<Library> {
   return { songs: songs.data, tunings: tunings.data };
 }
 
-/** Every song and tuning, with every field, as the text of a JSON file. */
-export async function exportLibrary(): Promise<string> {
+/** Tunings that came with the app belong to nobody. */
+function ownOrShared(userId: string): string {
+  return `user_id.is.null,user_id.eq.${userId}`;
+}
+
+/** What `loadLibrary` does, with every field, as the text of a JSON file. */
+export async function exportLibrary(userId: string): Promise<string> {
   // Songs first, so a tuning added meanwhile can't be missing from the file
-  const songs = await readTable("songs");
-  const tunings = await readTable("tunings");
+  const songs = await readTable("songs", userId);
+  const tunings = await readTable("tunings", userId);
   const exportedAt = new Date().toISOString();
   return JSON.stringify({ exportedAt, tunings, songs }, null, 2);
 }
 
-function readTable(table: "songs" | "tunings"): Promise<Row[]> {
+function readTable(table: "songs" | "tunings", userId: string): Promise<Row[]> {
   return readEvery(async (id) => {
     const { data } = await supabase
       .from(table)
       .select("*")
+      .or(ownOrShared(userId))
       .gt("id", id)
       .order("id")
       .overrideTypes<Row[], { merge: false }>()

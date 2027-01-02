@@ -50,9 +50,13 @@ Once I'm logged in, each song in the list has a menu for its stage and a star fo
 
 Once I'm logged in, **Export all songs and tunings**, below the list, downloads everything as one dated JSON file, whatever the list is showing. It's read fresh from the database, with every field. A song's `tuning_id` is the `id` of its tuning in the same file. If any of it can't be read, there's a message instead of a file with songs missing.
 
-## Log in
+## Accounts
 
-Anyone can look through the songs. Only I can log in, with the link in the top bar, and there's no way to sign up. Logging out only affects the device it's done on.
+Without logging in, the site shows my songs, read-only. Anyone can create an account from "Log in" in the top bar, and then has songs and tunings of their own. The same account works in [Relistened](https://github.com/alexslater1/relistened), [Lineup](https://github.com/alexslater1/lineup) and [Statify](https://github.com/alexslater1/statify).
+
+- Everyone has a public page at `?user=` and their username, which their name in the top bar links to. It's read-only for everyone else.
+- Email addresses aren't shown or checked, and a forgotten password can't be reset by email.
+- Logging out only affects the device it's done on.
 
 ## Run it yourself
 
@@ -86,7 +90,7 @@ npx supabase stop     # when you're done
 
 The made-up account is `owner@example.com`, with the password `password`. It only exists in the local database.
 
-The tables are in `db/migrations/`. Anyone can read them, but only an account marked as the owner can change them. `db/access.test.ts` checks that with `npm test`, which doesn't need Docker.
+The tables are in `db/migrations/`. They include the accounts that the other apps share. Anyone can read the songs, tunings and people's names, but people can only change their own songs and tunings. `db/access.test.ts` checks that with `npm test`, which doesn't need Docker.
 
 ## Publishing
 

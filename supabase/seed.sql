@@ -1,8 +1,13 @@
--- Made-up songs for trying the app on this computer
+-- Made-up songs for trying the app on this computer. It's one block because
+-- `supabase db query` runs one statement at a time.
+do $$
+begin
+
 insert into pick.songs
-  (title, artist, tuning_id, capo, link, stage, want_to_learn, tags,
+  (user_id, title, artist, tuning_id, capo, link, stage, want_to_learn, tags,
    created_at)
 select
+  (select user_id from accounts.profiles where username = 'alex'),
   song.title, song.artist, tunings.id, song.capo, song.link, song.stage,
   song.want_to_learn, song.tags::text[],
   now() - song.days_ago * interval '1 day'
@@ -29,3 +34,6 @@ B|-----3-----3---|
 G|---2-----2-----|
 D|-0-----0-----0-|'
 where title = 'Lanterns' and notes is null;
+
+end
+$$;

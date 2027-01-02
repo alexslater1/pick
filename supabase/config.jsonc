@@ -3,7 +3,7 @@
   "project_id": "pick",
 
   "api": {
-    "schemas": ["public", "pick"],
+    "schemas": ["public", "accounts", "pick"],
   },
 
   "db": {
@@ -14,7 +14,9 @@
   },
 
   "auth": {
-    "enable_signup": false,
+    "enable_signup": true,
+    // There's nothing to send confirmation emails with
+    "email": { "enable_confirmations": false },
   },
 
   // Pick only needs the database, its API and login
